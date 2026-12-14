@@ -20,7 +20,6 @@
       font-size: 1.5rem;
       margin-bottom: 14px;
     }
-    /* 車両切り替えタブ（ガレージバー） */
     .bike-tabs {
       display: flex;
       gap: 8px;
@@ -51,7 +50,6 @@
     .bike-tab.add-bike-tab:hover {
       background: rgba(88, 166, 255, 0.1);
     }
-    /* 愛車ガレージカード */
     .garage-card {
       background: #1c2128;
       padding: 15px;
@@ -158,7 +156,6 @@
     .search-assist-btn:hover {
       background: #30363d;
     }
-    /* 全車両サマリー一覧（全車両モード時） */
     .all-bikes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -175,7 +172,6 @@
     .mini-bike-card:hover {
       border-color: #ff6b00;
     }
-    /* サマリー（3項目） */
     .summary {
       background: #1c2128;
       padding: 15px;
@@ -188,7 +184,6 @@
       gap: 10px;
       font-size: 0.95rem;
     }
-    /* メンテナンスゲージ */
     .maint-card {
       background: #1c2128;
       padding: 15px;
@@ -227,7 +222,6 @@
       font-size: 0.85rem;
       font-weight: bold;
     }
-    /* 入力フォーム */
     .form-card {
       background: #1c2128;
       padding: 20px;
@@ -273,7 +267,6 @@
     button:hover {
       background-color: #e05e00;
     }
-    /* フィルターバー */
     .filter-bar {
       display: flex;
       gap: 6px;
@@ -294,7 +287,6 @@
       color: #fff;
       border-color: #ff6b00;
     }
-    /* ログ一覧 */
     .log-item {
       background: #1c2128;
       padding: 15px;
@@ -377,7 +369,7 @@
           </select>
         </div>
         <div class="form-group">
-          <label>2. 車種（バイク名）</label>
+          <label>2. 車種（アルファベット→かなカナ順）</label>
           <select id="selectBikeName" onchange="onBikeSelect()"></select>
           <input type="text" id="inputBikeName" oninput="onBikeNameInput()" placeholder="車種名を入力（例：GSR400）" style="display: none;">
           <span class="mode-switch-link" id="toggleBikeMode" onclick="switchInputMode('bike')">✏️ 該当車種がない（手入力）</span>
@@ -510,9 +502,6 @@
     let customLearnedBikes = JSON.parse(localStorage.getItem('motoLearnedBikes')) || {};
     let matchedBikeKey = null;
 
-    // ==========================================
-    // 複数台ガレージデータ初期化＆旧データ自動移行
-    // ==========================================
     let garages = JSON.parse(localStorage.getItem('motoGarages'));
     if (!garages || garages.length === 0) {
       const oldSingle = JSON.parse(localStorage.getItem('motoGarage'));
@@ -528,11 +517,9 @@
       localStorage.setItem('motoGarages', JSON.stringify(garages));
     }
 
-    // activeView: 'all'（全車両閲覧） または 車両ID（例: 'bike_1'）
     let activeView = garages[0].id;
 
     let logs = JSON.parse(localStorage.getItem('motoLogs')) || [];
-    // 旧ログに bikeId がない場合は1台目に自動紐付け
     let migrated = false;
     logs.forEach(log => {
       if (!log.bikeId) {
@@ -544,9 +531,10 @@
       localStorage.setItem('motoLogs', JSON.stringify(logs));
     }
 
+    // キャッシュを無効化して常に最新の bikes.json を取得
     async function loadBikeCatalog() {
       try {
-        const res = await fetch('./bikes.json');
+        const res = await fetch('./bikes.json?v=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
           bikeCatalog = await res.json();
         }
@@ -554,11 +542,20 @@
         bikeCatalog = {
           "CRF250L": { maker: "HONDA", generations: [{ startYear: 2023, endYear: "current", models: ["8BK-MD47"] }] },
           "YZ125 (競技専用)": { maker: "YAMAHA", generations: [{ startYear: 2022, endYear: "current", models: ["B4U"] }] },
-          "GSR400": { maker: "SUZUKI", generations: [{ startYear: 2009, endYear: 2014, models: ["EBL-GK7EA"] }] }
+          "GSR400": { maker: "SUZUKI", generations: [{ startYear: 2006, endYear: 2008, models: ["BC-GK7DA"] }, { startYear: 2009, endYear: 2014, models: ["EBL-GK7EA"] }] }
         };
       }
       bikeCatalog = { ...bikeCatalog, ...customLearnedBikes };
       onMakerChange();
+    }
+
+    // アルファベット・数字順 → ひらがな・カタカナ順の比較関数
+    function sortBikeNames(a, b) {
+      const isAsciiA = /^[0-9A-Za-z]/.test(a);
+      const isAsciiB = /^[0-9A-Za-z]/.test(b);
+      if (isAsciiA && !isAsciiB) return -1;
+      if (!isAsciiA && isAsciiB) return 1;
+      return a.localeCompare(b, 'ja', { numeric: true, sensitivity: 'base' });
     }
 
     function expandYears(gen) {
@@ -646,9 +643,11 @@
       const inputBike = document.getElementById('inputBikeName');
       const toggleBikeLink = document.getElementById('toggleBikeMode');
 
+      // メーカー一致車種を抽出し、アルファベット順 → かなカナ順にソート
       const makerBikes = Object.entries(bikeCatalog)
         .filter(([_, data]) => data.maker === selectedMaker)
-        .map(([name, _]) => name);
+        .map(([name, _]) => name)
+        .sort(sortBikeNames);
 
       selectBike.innerHTML = '<option value="">-- 車種を選択 --</option>';
       makerBikes.forEach(bikeName => {
@@ -800,9 +799,6 @@
       }
     }
 
-    // ==========================================
-    // 複数台タブ・ビュー切り替え
-    // ==========================================
     function switchBikeView(viewId) {
       activeView = viewId;
       document.getElementById('garageEditForm').style.display = 'none';
@@ -848,7 +844,6 @@
       const tabsEl = document.getElementById('bikeTabs');
       tabsEl.innerHTML = '';
 
-      // 各車両タブ（1台ごとの閲覧ページ）
       garages.forEach(bike => {
         const btn = document.createElement('button');
         btn.className = 'bike-tab' + (activeView === bike.id ? ' active' : '');
@@ -857,14 +852,12 @@
         tabsEl.appendChild(btn);
       });
 
-      // 全車両閲覧タブ
       const allBtn = document.createElement('button');
       allBtn.className = 'bike-tab' + (activeView === 'all' ? ' active' : '');
       allBtn.textContent = '🌐 全車両まとめ';
       allBtn.onclick = () => switchBikeView('all');
       tabsEl.appendChild(allBtn);
 
-      // 愛車追加ボタン
       const addBtn = document.createElement('button');
       addBtn.className = 'bike-tab add-bike-tab';
       addBtn.textContent = '＋ 愛車を追加';
@@ -879,7 +872,6 @@
       const targetBikeGroup = document.getElementById('targetBikeSelectGroup');
 
       if (activeView === 'all') {
-        // 全車両閲覧モード
         singleCard.style.display = 'none';
         maintCard.style.display = 'none';
         allOverviewCard.style.display = 'block';
@@ -902,7 +894,6 @@
           grid.appendChild(card);
         });
 
-        // フォーム内の対象車両プルダウン更新
         const targetSelect = document.getElementById('logTargetBikeId');
         targetSelect.innerHTML = '';
         garages.forEach(bike => {
@@ -912,7 +903,6 @@
           targetSelect.appendChild(opt);
         });
       } else {
-        // 個別車両閲覧モード
         singleCard.style.display = 'block';
         maintCard.style.display = 'block';
         allOverviewCard.style.display = 'none';
@@ -1059,14 +1049,12 @@
       let totalFuelDist = 0;
       let totalFuelLiters = 0;
 
-      // 表示対象ログ（全車両 or 個別車両）
       const targetLogs = activeView === 'all'
         ? logs
         : logs.filter(l => l.bikeId === activeView);
 
       document.getElementById('summaryScopeLabel').textContent = activeView === 'all' ? '全車両 累計走行' : 'この車両の累計走行';
 
-      // オイル交換負荷計算（個別車両モードのみ）
       if (activeView !== 'all') {
         let oilLoad = 0;
         const chronologicalLogs = [...targetLogs].reverse();
@@ -1099,7 +1087,6 @@
         }
       }
 
-      // 集計＆一覧描画
       targetLogs.forEach(log => {
         const dist = Number(log.distance) || 0;
         const fuel = Number(log.fuel) || 0;
