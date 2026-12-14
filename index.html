@@ -142,15 +142,25 @@
     .mode-switch-link:hover {
       text-decoration: underline;
     }
+    .psi-note {
+      font-size: 0.75rem;
+      color: #3fb950;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .search-assist-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
     .search-assist-btn {
       background: #21262d;
       color: #58a6ff;
       border: 1px solid #30363d;
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      padding: 6px 8px;
+      font-size: 0.75rem;
       border-radius: 6px;
-      margin-top: 6px;
-      width: 100%;
+      flex: 1;
       text-align: center;
     }
     .search-assist-btn:hover {
@@ -373,7 +383,10 @@
           <select id="selectBikeName" onchange="onBikeSelect()"></select>
           <input type="text" id="inputBikeName" oninput="onBikeNameInput()" placeholder="車種名を入力（例：GSR400）" style="display: none;">
           <span class="mode-switch-link" id="toggleBikeMode" onclick="switchInputMode('bike')">✏️ 該当車種がない（手入力）</span>
-          <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb()">🔍 この車種の年式・型式をWeb検索</button>
+          <div class="search-assist-row">
+            <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb('spec')">🔍 年式・型式を検索</button>
+            <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb('psi')">🔍 指定空気圧を検索</button>
+          </div>
         </div>
       </div>
 
@@ -392,14 +405,15 @@
         </div>
       </div>
 
+      <div class="psi-note" id="psiAutoNote">✨ メーカー推奨空気圧を自動入力しました（自由に変更できます）</div>
       <div class="form-row">
         <div class="form-group">
-          <label>オンロード空気圧目安</label>
-          <input type="text" id="inputRoadPsi" placeholder="例：F 1.5 / R 1.5">
+          <label>オンロード空気圧目安（手入力可）</label>
+          <input type="text" id="inputRoadPsi" placeholder="例：F 2.25 / R 2.50（kgf/cm²）">
         </div>
         <div class="form-group">
-          <label>林道・オフロード空気圧目安</label>
-          <input type="text" id="inputDirtPsi" placeholder="例：F 0.8 / R 0.7">
+          <label>林道・オフロード空気圧目安（手入力可）</label>
+          <input type="text" id="inputDirtPsi" placeholder="例：F 0.80 / R 0.70（kgf/cm²）">
         </div>
       </div>
       <button onclick="saveGarage()" style="padding: 8px; font-size: 0.9rem;">この愛車情報を保存</button>
@@ -531,7 +545,79 @@
       localStorage.setItem('motoLogs', JSON.stringify(logs));
     }
 
-    // キャッシュを無効化して常に最新の bikes.json を取得
+    // メーカー推奨空気圧の自動推定データベース（車種別・カテゴリー別標準値）
+    const SPECIFIC_PSI_MAP = {
+      "GSR400": { road: "F 2.25 / R 2.50 (225/250kPa)", dirt: "対象外（オンロード車）" },
+      "GSR250": { road: "F 2.25 / R 2.50 (225/250kPa)", dirt: "対象外（オンロード車）" },
+      "GSR750": { road: "F 2.50 / R 2.90 (250/290kPa)", dirt: "対象外（オンロード車）" },
+      "CRF250L": { road: "F 1.50 / R 1.50 (150/150kPa)", dirt: "F 0.80 / R 0.70 (目安)" },
+      "CRF250RALLY": { road: "F 1.50 / R 1.50 (150/150kPa)", dirt: "F 0.90 / R 0.80 (目安)" },
+      "セロー250": { road: "F 1.25 / R 1.50 (125/150kPa)", dirt: "F 0.70 / R 0.60 (目安)" },
+      "セロー225": { road: "F 1.25 / R 1.50 (125/150kPa)", dirt: "F 0.70 / R 0.60 (目安)" },
+      "WR250R": { road: "F 1.50 / R 1.75 (150/175kPa)", dirt: "F 0.80 / R 0.70 (目安)" },
+      "WR250X": { road: "F 2.00 / R 2.00 (200/200kPa)", dirt: "対象外（モタード）" },
+      "KLX230": { road: "F 1.50 / R 1.75 (150/175kPa)", dirt: "F 0.80 / R 0.70 (目安)" },
+      "KLX250": { road: "F 1.50 / R 1.50 (150/150kPa)", dirt: "F 0.80 / R 0.70 (目安)" },
+      "DR-Z400S": { road: "F 1.50 / R 1.75 (150/175kPa)", dirt: "F 0.80 / R 0.70 (目安)" },
+      "DR-Z400SM": { road: "F 2.00 / R 2.00 (200/200kPa)", dirt: "対象外（モタード）" },
+      "CB400SF": { road: "F 2.00 / R 2.50 (200/250kPa)", dirt: "対象外（オンロード車）" },
+      "CB400SB": { road: "F 2.00 / R 2.50 (200/250kPa)", dirt: "対象外（オンロード車）" },
+      "YZF-R1": { road: "F 2.50 / R 2.90 (250/290kPa)", dirt: "対象外（スーパースポーツ）" },
+      "YZF-R25": { road: "F 2.00 / R 2.25 (200/225kPa)", dirt: "対象外（オンロード車）" },
+      "CBR250RR": { road: "F 2.00 / R 2.25 (200/225kPa)", dirt: "対象外（オンロード車）" },
+      "Ninja 250": { road: "F 2.00 / R 2.25 (200/225kPa)", dirt: "対象外（オンロード車）" },
+      "Ninja 400": { road: "F 2.00 / R 2.25 (200/225kPa)", dirt: "対象外（オンロード車）" },
+      "Z900RS / Z900RS CAFE": { road: "F 2.50 / R 2.90 (250/290kPa)", dirt: "対象外（オンロード車）" },
+      "ハヤブサ (GSX1300R)": { road: "F 2.90 / R 2.90 (290/290kPa)", dirt: "対象外（メガスポーツ）" },
+      "スーパーカブ50": { road: "F 1.75 / R 2.00 (175/200kPa)", dirt: "対象外" },
+      "スーパーカブ110": { road: "F 1.75 / R 2.25 (175/225kPa)", dirt: "対象外" },
+      "CT125 ハンターカブ": { road: "F 1.75 / R 2.00 (175/200kPa)", dirt: "F 1.20 / R 1.20 (林道目安)" }
+    };
+
+    function getRecommendedPsi(bikeName, bikeData) {
+      if (!bikeName) return null;
+      if (bikeData && bikeData.psi) return bikeData.psi;
+      if (SPECIFIC_PSI_MAP[bikeName]) return SPECIFIC_PSI_MAP[bikeName];
+
+      // 競技専用車・エンデューロ・モトクロッサー判定
+      if (
+        bikeName.includes('競技専用') ||
+        bikeName.includes('EXC') ||
+        bikeName.includes('TE150') || bikeName.includes('TE250') || bikeName.includes('TE300') ||
+        bikeName.includes('FE250') || bikeName.includes('FE350') ||
+        bikeName.includes('EC250') || bikeName.includes('EC300') ||
+        bikeName.includes('RR2T') || bikeName.includes('X-Trainer') ||
+        bikeName.includes('SHERCO')
+      ) {
+        return { road: "公道不可（競技専用）", dirt: "F 0.80 / R 0.80 (標準目安)" };
+      }
+
+      // レースベース車判定
+      if (bikeName.includes('レースベース')) {
+        return { road: "サーキット温間 F 2.1 / R 1.9 (目安)", dirt: "対象外（サーキット専用）" };
+      }
+
+      // 公道トレール・オフロード車判定
+      if (
+        /^(CRF|XR|XLR|CRM|SL230|KLX|KDX|DR-Z|ジェベル|RMX|セロー|WR250|トリッカー|DT2|シェルパ)/.test(bikeName) &&
+        !bikeName.includes('モタード') && !bikeName.includes('Dトラッカー') && !bikeName.includes('WR250X') && !bikeName.includes('SM')
+      ) {
+        return { road: "F 1.50 / R 1.50〜1.75 (標準目安)", dirt: "F 0.80 / R 0.70 (目安)" };
+      }
+
+      // 大型オンロード（750cc以上目安）
+      if (/(750|800|900|1000|1050|1100|1200|1300|ハヤブサ|KATANA)/.test(bikeName)) {
+        return { road: "F 2.50 / R 2.90 (大型標準目安)", dirt: "対象外（オンロード車）" };
+      }
+
+      // 中型オンロード（250〜650cc目安）
+      if (bikeData) {
+        return { road: "F 2.00〜2.25 / R 2.25〜2.50 (標準目安)", dirt: "対象外（オンロード車）" };
+      }
+
+      return null;
+    }
+
     async function loadBikeCatalog() {
       try {
         const res = await fetch('./bikes.json?v=' + Date.now(), { cache: 'no-store' });
@@ -549,7 +635,6 @@
       onMakerChange();
     }
 
-    // アルファベット・数字順 → ひらがな・カタカナ順の比較関数
     function sortBikeNames(a, b) {
       const isAsciiA = /^[0-9A-Za-z]/.test(a);
       const isAsciiB = /^[0-9A-Za-z]/.test(b);
@@ -567,14 +652,15 @@
       return years;
     }
 
-    function searchBikeSpecOnWeb() {
+    function searchBikeSpecOnWeb(type) {
       const maker = document.getElementById('inputMaker').value;
       const bike = document.getElementById('inputBikeName').value.trim();
       if (!bike) {
         alert('先に車種を選択または入力してください');
         return;
       }
-      const query = encodeURIComponent(`${maker} ${bike} 年式 型式 機種コード`);
+      const keyword = type === 'psi' ? '指定空気圧 標準空気圧' : '年式 型式 機種コード';
+      const query = encodeURIComponent(`${maker} ${bike} ${keyword}`);
       window.open(`https://www.google.com/search?q=${query}`, '_blank');
     }
 
@@ -643,7 +729,6 @@
       const inputBike = document.getElementById('inputBikeName');
       const toggleBikeLink = document.getElementById('toggleBikeMode');
 
-      // メーカー一致車種を抽出し、アルファベット順 → かなカナ順にソート
       const makerBikes = Object.entries(bikeCatalog)
         .filter(([_, data]) => data.maker === selectedMaker)
         .map(([name, _]) => name)
@@ -679,6 +764,7 @@
       document.getElementById('inputModelCode').style.display = 'block';
       document.getElementById('inputModelCode').value = '';
       document.getElementById('toggleModelMode').style.display = 'none';
+      document.getElementById('psiAutoNote').style.display = 'none';
     }
 
     function onBikeSelect() {
@@ -688,15 +774,16 @@
         return;
       }
       document.getElementById('inputBikeName').value = val;
-      onBikeNameInput();
+      onBikeNameInput(true);
     }
 
-    function onBikeNameInput() {
-      const rawInput = document.getElementById('inputBikeName').value.trim().toLowerCase();
+    function onBikeNameInput(autoFillPsi = true) {
+      const rawName = document.getElementById('inputBikeName').value.trim();
+      const rawLower = rawName.toLowerCase();
       matchedBikeKey = null;
 
       for (const [key, data] of Object.entries(bikeCatalog)) {
-        if (key.toLowerCase() === rawInput || (data.aliases && data.aliases.includes(rawInput))) {
+        if (key.toLowerCase() === rawLower || (data.aliases && data.aliases.includes(rawLower))) {
           matchedBikeKey = key;
           break;
         }
@@ -708,10 +795,25 @@
       const selectModel = document.getElementById('selectModelCode');
       const inputModel = document.getElementById('inputModelCode');
       const toggleModelLink = document.getElementById('toggleModelMode');
+      const psiNote = document.getElementById('psiAutoNote');
 
       if (matchedBikeKey) {
         const bikeData = bikeCatalog[matchedBikeKey];
         document.getElementById('inputMaker').value = bikeData.maker;
+
+        // メーカー推奨空気圧の自動入力
+        if (autoFillPsi) {
+          const recPsi = getRecommendedPsi(matchedBikeKey, bikeData);
+          if (recPsi) {
+            document.getElementById('inputRoadPsi').value = recPsi.road;
+            document.getElementById('inputDirtPsi').value = recPsi.dirt;
+            psiNote.style.display = 'block';
+          } else {
+            document.getElementById('inputRoadPsi').value = '';
+            document.getElementById('inputDirtPsi').value = '';
+            psiNote.style.display = 'none';
+          }
+        }
 
         selectYear.innerHTML = '<option value="">-- 年式を選択 --</option>';
         bikeData.generations.forEach(gen => {
@@ -739,6 +841,13 @@
         inputModel.value = '';
         toggleModelLink.style.display = 'none';
       } else {
+        // 該当データがない場合は手入力モード（空気圧も空欄にして手入力可能に）
+        if (autoFillPsi) {
+          document.getElementById('inputRoadPsi').value = '';
+          document.getElementById('inputDirtPsi').value = '';
+        }
+        psiNote.style.display = 'none';
+
         selectYear.style.display = 'none';
         selectYear.innerHTML = '';
         inputYear.style.display = 'block';
@@ -952,11 +1061,12 @@
         const existsInSelect = Array.from(selectBike.options).some(opt => opt.value === currentName);
         if (existsInSelect) {
           selectBike.value = currentName;
-          onBikeSelect();
+          document.getElementById('inputBikeName').value = currentName;
+          onBikeNameInput(false); // 編集時は既存の空気圧を保持
         } else {
           switchInputMode('bike', 'manual');
           document.getElementById('inputBikeName').value = currentName;
-          onBikeNameInput();
+          onBikeNameInput(false);
         }
       }
 
@@ -984,8 +1094,24 @@
         }
       }
 
-      document.getElementById('inputRoadPsi').value = currentBike.roadPsi === '未設定' ? '' : currentBike.roadPsi;
-      document.getElementById('inputDirtPsi').value = currentBike.dirtPsi === '未設定' ? '' : currentBike.dirtPsi;
+      // すでに設定済みの空気圧があればそれを表示、未設定でマスタ一致なら推奨値を自動セット
+      if (currentBike.roadPsi && currentBike.roadPsi !== '未設定') {
+        document.getElementById('inputRoadPsi').value = currentBike.roadPsi;
+        document.getElementById('inputDirtPsi').value = currentBike.dirtPsi === '未設定' ? '' : currentBike.dirtPsi;
+        document.getElementById('psiAutoNote').style.display = 'none';
+      } else if (matchedBikeKey) {
+        const recPsi = getRecommendedPsi(matchedBikeKey, bikeCatalog[matchedBikeKey]);
+        if (recPsi) {
+          document.getElementById('inputRoadPsi').value = recPsi.road;
+          document.getElementById('inputDirtPsi').value = recPsi.dirt;
+          document.getElementById('psiAutoNote').style.display = 'block';
+        }
+      } else {
+        document.getElementById('inputRoadPsi').value = '';
+        document.getElementById('inputDirtPsi').value = '';
+        document.getElementById('psiAutoNote').style.display = 'none';
+      }
+
       form.style.display = 'block';
     }
 
@@ -997,21 +1123,25 @@
       const yearVal = document.getElementById('inputYear').value.trim();
       const modelVal = document.getElementById('inputModelCode').value.trim();
       const makerVal = document.getElementById('inputMaker').value;
+      const roadVal = document.getElementById('inputRoadPsi').value.trim();
+      const dirtVal = document.getElementById('inputDirtPsi').value.trim();
 
       currentBike.maker = makerVal;
       currentBike.name = nameVal;
       currentBike.year = yearVal;
       currentBike.modelCode = modelVal;
-      currentBike.roadPsi = document.getElementById('inputRoadPsi').value.trim() || '未設定';
-      currentBike.dirtPsi = document.getElementById('inputDirtPsi').value.trim() || '未設定';
+      currentBike.roadPsi = roadVal || '未設定';
+      currentBike.dirtPsi = dirtVal || '未設定';
 
       localStorage.setItem('motoGarages', JSON.stringify(garages));
 
+      // 未登録バイクの自動学習（空気圧も含めて記憶）
       if (!bikeCatalog[nameVal] && nameVal !== 'マイバイク') {
         const yrNum = parseInt(yearVal.replace(/[^0-9]/g, ''), 10) || CURRENT_YEAR;
         customLearnedBikes[nameVal] = {
           maker: makerVal,
           aliases: [nameVal.toLowerCase()],
+          psi: { road: roadVal, dirt: dirtVal },
           generations: [{ startYear: yrNum, endYear: yrNum, models: modelVal ? [modelVal] : [] }]
         };
         localStorage.setItem('motoLearnedBikes', JSON.stringify(customLearnedBikes));
