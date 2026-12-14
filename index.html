@@ -19,6 +19,98 @@
       padding-bottom: 10px;
       font-size: 1.5rem;
     }
+    /* 愛車ガレージカード */
+    .garage-card {
+      background: #1c2128;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #30363d;
+    }
+    .garage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .garage-maker {
+      display: inline-block;
+      background: #30363d;
+      color: #ff6b00;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .garage-title {
+      font-weight: bold;
+      color: #e6edf3;
+      font-size: 1.15rem;
+    }
+    .garage-sub {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 2px;
+    }
+    .edit-garage-btn {
+      background: transparent;
+      border: 1px solid #30363d;
+      color: #8b949e;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      width: auto;
+      flex-shrink: 0;
+    }
+    .edit-garage-btn:hover {
+      background: #30363d;
+      color: #fff;
+    }
+    .garage-specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #c9d1d9;
+    }
+    .spec-box {
+      background: #0d1117;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #21262d;
+    }
+    .garage-edit-form {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #30363d;
+    }
+    .mode-switch-link {
+      font-size: 0.75rem;
+      color: #58a6ff;
+      cursor: pointer;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .mode-switch-link:hover {
+      text-decoration: underline;
+    }
+    .search-assist-btn {
+      background: #21262d;
+      color: #58a6ff;
+      border: 1px solid #30363d;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      margin-top: 6px;
+      width: 100%;
+      text-align: center;
+    }
+    .search-assist-btn:hover {
+      background: #30363d;
+    }
+    /* サマリー（3項目） */
     .summary {
       background: #1c2128;
       padding: 15px;
@@ -27,8 +119,11 @@
       border-left: 4px solid #ff6b00;
       display: flex;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.95rem;
     }
-    /* メンテナンスゲージ用スタイル */
+    /* メンテナンスゲージ */
     .maint-card {
       background: #1c2128;
       padding: 15px;
@@ -67,11 +162,19 @@
       font-size: 0.85rem;
       font-weight: bold;
     }
+    /* 入力フォーム */
     .form-card {
       background: #1c2128;
       padding: 20px;
       border-radius: 8px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
+    }
+    .form-row {
+      display: flex;
+      gap: 12px;
+    }
+    .form-row .form-group {
+      flex: 1;
     }
     .form-group {
       margin-bottom: 12px;
@@ -105,6 +208,28 @@
     button:hover {
       background-color: #e05e00;
     }
+    /* フィルターバー */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filter-btn {
+      background: #1c2128;
+      color: #8b949e;
+      border: 1px solid #30363d;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 20px;
+      width: auto;
+    }
+    .filter-btn.active {
+      background: #ff6b00;
+      color: #fff;
+      border-color: #ff6b00;
+    }
+    /* ログ一覧 */
     .log-item {
       background: #1c2128;
       padding: 15px;
@@ -123,6 +248,7 @@
     }
     .badge-touring { background: #1f6feb; }
     .badge-enduro { background: #da3633; }
+    .badge-fuel { background: #8957e5; }
     .badge-oil { background: #d29922; color: #0d1117; }
     .badge-maint { background: #238636; }
     .delete-btn {
@@ -146,12 +272,84 @@
 
   <h1>🏍️ MOTO LOG（バイク活動＆整備記録）</h1>
 
+  <!-- 愛車ガレージプロフィール（選択＋いつでも手入力切替対応） -->
+  <div class="garage-card">
+    <div class="garage-header">
+      <div>
+        <span class="garage-maker" id="dispMaker">MAKER</span>
+        <div class="garage-title" id="dispBikeName">🏍️ 車種未設定（右のボタンから登録）</div>
+        <div class="garage-sub" id="dispBikeMeta"></div>
+      </div>
+      <button class="edit-garage-btn" onclick="toggleGarageEdit()">⚙️ 愛車設定</button>
+    </div>
+    <div class="garage-specs">
+      <div class="spec-box">🛣️ オンロード空気圧: <strong id="dispRoadPsi">未設定</strong></div>
+      <div class="spec-box">🌲 林道/エンデューロ空気圧: <strong id="dispDirtPsi">未設定</strong></div>
+    </div>
+
+    <div class="garage-edit-form" id="garageEditForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>1. 社名（メーカー）</label>
+          <select id="inputMaker" onchange="onMakerChange()">
+            <option value="HONDA">HONDA（ホンダ）</option>
+            <option value="YAMAHA">YAMAHA（ヤマハ）</option>
+            <option value="SUZUKI">SUZUKI（スズキ）</option>
+            <option value="KAWASAKI">KAWASAKI（カワサキ）</option>
+            <option value="KTM">KTM</option>
+            <option value="Husqvarna">Husqvarna（ハスクバーナ）</option>
+            <option value="GASGAS">GASGAS（ガスガス）</option>
+            <option value="BETA">BETA（ベータ）</option>
+            <option value="SHERCO">SHERCO（シェルコ）</option>
+            <option value="その他">その他（海外メーカーなど）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>2. 車種（バイク名）</label>
+          <select id="selectBikeName" onchange="onBikeSelect()"></select>
+          <input type="text" id="inputBikeName" oninput="onBikeNameInput()" placeholder="車種名を入力（例：GSR400）" style="display: none;">
+          <span class="mode-switch-link" id="toggleBikeMode" onclick="switchInputMode('bike')">✏️ 該当車種がない（手入力）</span>
+          <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb()">🔍 この車種の年式・型式をWeb検索</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>3. 年式（任意）</label>
+          <select id="selectYear" onchange="onYearSelect()" style="display: none;"></select>
+          <input type="text" id="inputYear" placeholder="年式を入力（例：2010年式）">
+          <span class="mode-switch-link" id="toggleYearMode" onclick="switchInputMode('year')" style="display: none;">✏️ 該当なし（手入力）</span>
+        </div>
+        <div class="form-group">
+          <label>4. 型式（任意）</label>
+          <select id="selectModelCode" onchange="onModelCodeSelect()" style="display: none;"></select>
+          <input type="text" id="inputModelCode" placeholder="型式を入力（例：EBL-GK7EA）">
+          <span class="mode-switch-link" id="toggleModelMode" onclick="switchInputMode('model')" style="display: none;">✏️ 該当なし（手入力）</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>オンロード空気圧目安</label>
+          <input type="text" id="inputRoadPsi" placeholder="例：F 1.5 / R 1.5">
+        </div>
+        <div class="form-group">
+          <label>林道・オフロード空気圧目安</label>
+          <input type="text" id="inputDirtPsi" placeholder="例：F 0.8 / R 0.7">
+        </div>
+      </div>
+      <button onclick="saveGarage()" style="padding: 8px; font-size: 0.9rem;">愛車情報を保存</button>
+    </div>
+  </div>
+
+  <!-- サマリー -->
   <div class="summary">
-    <div>累計実走行距離: <strong id="totalDistance">0</strong> km</div>
+    <div>累計走行: <strong id="totalDistance">0</strong> km</div>
+    <div>平均燃費: <strong id="avgFuel">--</strong> km/L</div>
     <div>記録件数: <strong id="totalCount">0</strong> 件</div>
   </div>
 
-  <!-- 機能A：オイル交換メンテナンスモニター -->
+  <!-- オイル交換メンテナンスモニター -->
   <div class="maint-card">
     <div class="maint-header">
       <span>🛢️ オイル交換目安（エンデューロは負荷2倍換算）</span>
@@ -165,40 +363,480 @@
     </div>
   </div>
 
+  <!-- 入力フォーム -->
   <div class="form-card">
-    <div class="form-group">
-      <label>日付</label>
-      <input type="date" id="date">
+    <div class="form-row">
+      <div class="form-group">
+        <label>日付</label>
+        <input type="date" id="date">
+      </div>
+      <div class="form-group">
+        <label>カテゴリー</label>
+        <select id="category" onchange="toggleFuelInput()">
+          <option value="touring">ツーリング（負荷×1.0）</option>
+          <option value="enduro">エンデューロ・林道（負荷×2.0）</option>
+          <option value="fuel">⛽ 給油・燃費記録</option>
+          <option value="oil">🛢️ オイル交換（距離リセット）</option>
+          <option value="maint">その他整備・メンテナンス</option>
+        </select>
+      </div>
     </div>
+
     <div class="form-group">
-      <label>カテゴリー</label>
-      <select id="category">
-        <option value="touring">ツーリング（負荷×1.0）</option>
-        <option value="enduro">エンデューロ・林道（負荷×2.0）</option>
-        <option value="oil">🛢️ オイル交換（距離リセット）</option>
-        <option value="maint">その他整備・メンテナンス</option>
-      </select>
+      <label>タイトル（コース名・給油スタンド・整備内容）</label>
+      <input type="text" id="title" placeholder="例：〇〇林道アタック / ハイオク満タン給油">
     </div>
-    <div class="form-group">
-      <label>タイトル（コース名や整備内容）</label>
-      <input type="text" id="title" placeholder="例：〇〇林道アタック / エンジンオイル交換">
+
+    <div class="form-row">
+      <div class="form-group">
+        <label id="distanceLabel">走行距離 (km) ※整備のみは 0</label>
+        <input type="number" id="distance" value="0" min="0" step="0.1">
+      </div>
+      <div class="form-group" id="fuelGroup" style="display: none;">
+        <label>給油量 (L)</label>
+        <input type="number" id="fuelAmount" value="0" min="0" step="0.01" placeholder="例：6.5">
+      </div>
     </div>
-    <div class="form-group">
-      <label>走行距離 (km) ※整備のみの場合は 0</label>
-      <input type="number" id="distance" value="0" min="0">
-    </div>
+
     <div class="form-group">
       <label>メモ（路面状況・セッティング・使用パーツなど）</label>
-      <textarea id="memo" rows="3" placeholder="例：マディ箇所あり、空気圧F0.8/R0.7で調整"></textarea>
+      <textarea id="memo" rows="2" placeholder="例：マディ箇所あり、空気圧F0.8/R0.7で調整"></textarea>
     </div>
     <button onclick="addLog()">記録を保存する</button>
+  </div>
+
+  <!-- カテゴリー絞り込みフィルター -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="setFilter('all', this)">すべて</button>
+    <button class="filter-btn" onclick="setFilter('touring', this)">ツーリング</button>
+    <button class="filter-btn" onclick="setFilter('enduro', this)">エンデューロ</button>
+    <button class="filter-btn" onclick="setFilter('fuel', this)">⛽ 給油</button>
+    <button class="filter-btn" onclick="setFilter('oil', this)">🛢️ オイル</button>
+    <button class="filter-btn" onclick="setFilter('maint', this)">整備</button>
   </div>
 
   <div id="logList"></div>
 
   <script>
     document.getElementById('date').valueAsDate = new Date();
-    const OIL_LIMIT = 1000; // オイル交換の目安（換算km）
+    const OIL_LIMIT = 1000;
+    let currentFilter = 'all';
+    const CURRENT_YEAR = new Date().getFullYear();
+
+    let bikeCatalog = {};
+    let customLearnedBikes = JSON.parse(localStorage.getItem('motoLearnedBikes')) || {};
+    let matchedBikeKey = null;
+
+    async function loadBikeCatalog() {
+      try {
+        const res = await fetch('./bikes.json');
+        if (res.ok) {
+          bikeCatalog = await res.json();
+        }
+      } catch (e) {
+        // ローカル直開き時のフォールバック用
+        bikeCatalog = {
+          "CRF250L": { maker: "HONDA", aliases: ["crf250l"], generations: [{ startYear: 2012, endYear: 2016, models: ["JBK-MD38"] }, { startYear: 2017, endYear: 2020, models: ["2BK-MD44"] }, { startYear: 2021, endYear: "current", models: ["2BK-MD47", "8BK-MD47"] }] },
+          "セロー250": { maker: "YAMAHA", aliases: ["セロー250"], generations: [{ startYear: 2005, endYear: 2007, models: ["BA-DG11J"] }, { startYear: 2008, endYear: 2017, models: ["JBK-DG17J"] }, { startYear: 2018, endYear: 2020, models: ["2BK-DG31J"] }] },
+          "GSR400 / GSR250 / GSR750": { maker: "SUZUKI", aliases: ["gsr400"], generations: [{ startYear: 2006, endYear: 2007, models: ["BC-GK7DA (400)"] }, { startYear: 2008, endYear: 2017, models: ["EBL-GK7EA (400)", "JBK-GJ55D (250)", "EBL-GR7NA (750)"] }] },
+          "KLX230 / KLX230S / KLX230SM / KLX230R": { maker: "KAWASAKI", aliases: ["klx230"], generations: [{ startYear: 2020, endYear: 2022, models: ["2BK-LX230A"] }, { startYear: 2024, endYear: "current", models: ["8BK-LX230A", "8BK-LX232A"] }] }
+        };
+      }
+      bikeCatalog = { ...bikeCatalog, ...customLearnedBikes };
+      onMakerChange();
+    }
+
+    function expandYears(gen) {
+      const end = gen.endYear === 'current' ? CURRENT_YEAR : Number(gen.endYear);
+      const years = [];
+      for (let y = Number(gen.startYear); y <= end; y++) {
+        years.push(`${y}年式`);
+      }
+      return years;
+    }
+
+    function searchBikeSpecOnWeb() {
+      const maker = document.getElementById('inputMaker').value;
+      const bike = document.getElementById('inputBikeName').value.trim();
+      if (!bike) {
+        alert('先に車種を選択または入力してください');
+        return;
+      }
+      const query = encodeURIComponent(`${maker} ${bike} 年式 型式 一覧`);
+      window.open(`https://www.google.com/search?q=${query}`, '_blank');
+    }
+
+    // リスト選択 <-> キーボード手入力の汎用切り替え関数
+    function switchInputMode(target, forceMode = null) {
+      if (target === 'bike') {
+        const sel = document.getElementById('selectBikeName');
+        const inp = document.getElementById('inputBikeName');
+        const link = document.getElementById('toggleBikeMode');
+        const toManual = forceMode ? forceMode === 'manual' : sel.style.display !== 'none';
+
+        if (toManual) {
+          sel.style.display = 'none';
+          inp.style.display = 'block';
+          inp.value = '';
+          inp.focus();
+          link.textContent = '📋 リスト選択に戻る';
+          onBikeNameInput();
+        } else {
+          onMakerChange();
+        }
+      } else if (target === 'year') {
+        const sel = document.getElementById('selectYear');
+        const inp = document.getElementById('inputYear');
+        const link = document.getElementById('toggleYearMode');
+        const toManual = forceMode ? forceMode === 'manual' : sel.style.display !== 'none';
+
+        if (toManual) {
+          sel.style.display = 'none';
+          inp.style.display = 'block';
+          inp.value = '';
+          inp.focus();
+          link.textContent = '📋 年式リストに戻る';
+          // 年式を手入力にしたら型式も手入力可能にする
+          switchInputMode('model', 'manual');
+        } else {
+          sel.style.display = 'block';
+          inp.style.display = 'none';
+          link.textContent = '✏️ 該当なし（手入力）';
+        }
+      } else if (target === 'model') {
+        const sel = document.getElementById('selectModelCode');
+        const inp = document.getElementById('inputModelCode');
+        const link = document.getElementById('toggleModelMode');
+        const toManual = forceMode ? forceMode === 'manual' : sel.style.display !== 'none';
+
+        if (toManual) {
+          sel.style.display = 'none';
+          inp.style.display = 'block';
+          inp.value = '';
+          inp.focus();
+          if (sel.options.length > 0) {
+            link.style.display = 'inline-block';
+            link.textContent = '📋 型式リストに戻る';
+          }
+        } else if (sel.options.length > 0) {
+          sel.style.display = 'block';
+          inp.style.display = 'none';
+          inp.value = sel.value === '__custom__' ? '' : sel.value;
+          link.textContent = '✏️ 該当なし（手入力）';
+        }
+      }
+    }
+
+    // 1. 社名（メーカー）変更時 → 車種リスト生成
+    function onMakerChange() {
+      const selectedMaker = document.getElementById('inputMaker').value;
+      const selectBike = document.getElementById('selectBikeName');
+      const inputBike = document.getElementById('inputBikeName');
+      const toggleBikeLink = document.getElementById('toggleBikeMode');
+
+      const makerBikes = Object.entries(bikeCatalog)
+        .filter(([_, data]) => data.maker === selectedMaker)
+        .map(([name, _]) => name);
+
+      selectBike.innerHTML = '<option value="">-- 車種を選択 --</option>';
+      makerBikes.forEach(bikeName => {
+        const opt = document.createElement('option');
+        opt.value = bikeName;
+        opt.textContent = bikeName;
+        selectBike.appendChild(opt);
+      });
+
+      const customOpt = document.createElement('option');
+      customOpt.value = '__custom__';
+      customOpt.textContent = 'その他（キーボードで手入力）';
+      selectBike.appendChild(customOpt);
+
+      selectBike.style.display = 'block';
+      inputBike.style.display = 'none';
+      inputBike.value = '';
+      toggleBikeLink.style.display = 'inline-block';
+      toggleBikeLink.textContent = '✏️ 該当車種がない（手入力）';
+
+      // 年式・型式を初期手入力状態にリセット
+      document.getElementById('selectYear').style.display = 'none';
+      document.getElementById('selectYear').innerHTML = '';
+      document.getElementById('inputYear').style.display = 'block';
+      document.getElementById('inputYear').value = '';
+      document.getElementById('toggleYearMode').style.display = 'none';
+
+      document.getElementById('selectModelCode').style.display = 'none';
+      document.getElementById('selectModelCode').innerHTML = '';
+      document.getElementById('inputModelCode').style.display = 'block';
+      document.getElementById('inputModelCode').value = '';
+      document.getElementById('toggleModelMode').style.display = 'none';
+    }
+
+    // 2. 車種プルダウン選択時
+    function onBikeSelect() {
+      const val = document.getElementById('selectBikeName').value;
+      if (val === '__custom__') {
+        switchInputMode('bike', 'manual');
+        return;
+      }
+      document.getElementById('inputBikeName').value = val;
+      onBikeNameInput();
+    }
+
+    // 車種確定時 → その車種に合う年式リストを生成
+    function onBikeNameInput() {
+      const rawInput = document.getElementById('inputBikeName').value.trim().toLowerCase();
+      matchedBikeKey = null;
+
+      for (const [key, data] of Object.entries(bikeCatalog)) {
+        if (key.toLowerCase() === rawInput || (data.aliases && data.aliases.includes(rawInput))) {
+          matchedBikeKey = key;
+          break;
+        }
+      }
+
+      const selectYear = document.getElementById('selectYear');
+      const inputYear = document.getElementById('inputYear');
+      const toggleYearLink = document.getElementById('toggleYearMode');
+      const selectModel = document.getElementById('selectModelCode');
+      const inputModel = document.getElementById('inputModelCode');
+      const toggleModelLink = document.getElementById('toggleModelMode');
+
+      if (matchedBikeKey) {
+        const bikeData = bikeCatalog[matchedBikeKey];
+        document.getElementById('inputMaker').value = bikeData.maker;
+
+        selectYear.innerHTML = '<option value="">-- 年式を選択 --</option>';
+        bikeData.generations.forEach(gen => {
+          expandYears(gen).forEach(yr => {
+            const opt = document.createElement('option');
+            opt.value = yr;
+            opt.textContent = yr;
+            selectYear.appendChild(opt);
+          });
+        });
+        const customOpt = document.createElement('option');
+        customOpt.value = '__custom__';
+        customOpt.textContent = 'その他（手入力）';
+        selectYear.appendChild(customOpt);
+
+        selectYear.style.display = 'block';
+        inputYear.style.display = 'none';
+        inputYear.value = '';
+        toggleYearLink.style.display = 'inline-block';
+        toggleYearLink.textContent = '✏️ 該当なし（手入力）';
+
+        selectModel.style.display = 'none';
+        selectModel.innerHTML = '';
+        inputModel.style.display = 'block';
+        inputModel.value = '';
+        toggleModelLink.style.display = 'none';
+      } else {
+        selectYear.style.display = 'none';
+        selectYear.innerHTML = '';
+        inputYear.style.display = 'block';
+        toggleYearLink.style.display = 'none';
+
+        selectModel.style.display = 'none';
+        selectModel.innerHTML = '';
+        inputModel.style.display = 'block';
+        toggleModelLink.style.display = 'none';
+      }
+    }
+
+    // 3. 年式選択時 → その年式に合う型式リストを生成
+    function onYearSelect() {
+      const selectedYr = document.getElementById('selectYear').value;
+      if (selectedYr === '__custom__') {
+        switchInputMode('year', 'manual');
+        return;
+      }
+
+      const inputYear = document.getElementById('inputYear');
+      const selectModel = document.getElementById('selectModelCode');
+      const inputModel = document.getElementById('inputModelCode');
+      const toggleModelLink = document.getElementById('toggleModelMode');
+
+      inputYear.value = selectedYr;
+      if (!matchedBikeKey || !selectedYr) return;
+
+      const bikeData = bikeCatalog[matchedBikeKey];
+      const matchedGen = bikeData.generations.find(g => expandYears(g).includes(selectedYr));
+
+      if (matchedGen && matchedGen.models.length > 0) {
+        selectModel.innerHTML = '';
+        matchedGen.models.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = m;
+          selectModel.appendChild(opt);
+        });
+        const customM = document.createElement('option');
+        customM.value = '__custom__';
+        customM.textContent = 'その他（手入力）';
+        selectModel.appendChild(customM);
+
+        inputModel.value = matchedGen.models[0];
+        selectModel.style.display = 'block';
+        inputModel.style.display = 'none';
+        toggleModelLink.style.display = 'inline-block';
+        toggleModelLink.textContent = '✏️ 該当なし（手入力）';
+      }
+    }
+
+    // 4. 型式選択時
+    function onModelCodeSelect() {
+      const val = document.getElementById('selectModelCode').value;
+      if (val === '__custom__') {
+        switchInputMode('model', 'manual');
+      } else {
+        document.getElementById('inputModelCode').value = val;
+      }
+    }
+
+    // 愛車情報の読み込み・保存
+    let savedGarage = JSON.parse(localStorage.getItem('motoGarage')) || {};
+    let garageInfo = {
+      maker: savedGarage.maker || 'HONDA',
+      name: savedGarage.name || '',
+      year: savedGarage.year || '',
+      modelCode: savedGarage.modelCode || '',
+      roadPsi: savedGarage.roadPsi || '未設定',
+      dirtPsi: savedGarage.dirtPsi || '未設定'
+    };
+
+    function renderGarage() {
+      const makerBadge = document.getElementById('dispMaker');
+      const nameEl = document.getElementById('dispBikeName');
+      const metaEl = document.getElementById('dispBikeMeta');
+
+      if (!garageInfo.name || garageInfo.name.includes('未設定')) {
+        makerBadge.style.display = 'none';
+        nameEl.textContent = '🏍️ 車種未設定（右のボタンから登録）';
+        metaEl.style.display = 'none';
+      } else {
+        makerBadge.style.display = 'inline-block';
+        makerBadge.textContent = garageInfo.maker;
+        nameEl.textContent = garageInfo.name;
+
+        const metaParts = [];
+        if (garageInfo.year) metaParts.push(`年式: ${garageInfo.year}`);
+        if (garageInfo.modelCode) metaParts.push(`型式: ${garageInfo.modelCode}`);
+
+        if (metaParts.length > 0) {
+          metaEl.style.display = 'block';
+          metaEl.textContent = metaParts.join('  /  ');
+        } else {
+          metaEl.style.display = 'none';
+        }
+      }
+
+      document.getElementById('dispRoadPsi').textContent = garageInfo.roadPsi;
+      document.getElementById('dispDirtPsi').textContent = garageInfo.dirtPsi;
+    }
+
+    function toggleGarageEdit() {
+      const form = document.getElementById('garageEditForm');
+      if (form.style.display === 'block') {
+        form.style.display = 'none';
+      } else {
+        document.getElementById('inputMaker').value = garageInfo.maker || 'HONDA';
+        onMakerChange();
+
+        const currentName = garageInfo.name.includes('未設定') ? '' : garageInfo.name;
+        if (currentName) {
+          const selectBike = document.getElementById('selectBikeName');
+          const existsInSelect = Array.from(selectBike.options).some(opt => opt.value === currentName);
+          if (existsInSelect) {
+            selectBike.value = currentName;
+            onBikeSelect();
+          } else {
+            switchInputMode('bike', 'manual');
+            document.getElementById('inputBikeName').value = currentName;
+            onBikeNameInput();
+          }
+        }
+
+        if (garageInfo.year) {
+          const selectYear = document.getElementById('selectYear');
+          const yearInSelect = Array.from(selectYear.options).some(opt => opt.value === garageInfo.year);
+          if (yearInSelect) {
+            selectYear.value = garageInfo.year;
+            onYearSelect();
+          } else {
+            if (selectYear.options.length > 0) switchInputMode('year', 'manual');
+            document.getElementById('inputYear').value = garageInfo.year;
+          }
+        }
+
+        if (garageInfo.modelCode) {
+          const selectModel = document.getElementById('selectModelCode');
+          const modelInSelect = Array.from(selectModel.options).some(opt => opt.value === garageInfo.modelCode);
+          if (modelInSelect) {
+            selectModel.value = garageInfo.modelCode;
+            onModelCodeSelect();
+          } else {
+            if (selectModel.options.length > 0) switchInputMode('model', 'manual');
+            document.getElementById('inputModelCode').value = garageInfo.modelCode;
+          }
+        }
+
+        document.getElementById('inputRoadPsi').value = garageInfo.roadPsi === '未設定' ? '' : garageInfo.roadPsi;
+        document.getElementById('inputDirtPsi').value = garageInfo.dirtPsi === '未設定' ? '' : garageInfo.dirtPsi;
+        form.style.display = 'block';
+      }
+    }
+
+    function saveGarage() {
+      const nameVal = document.getElementById('inputBikeName').value.trim() || 'マイバイク';
+      const yearVal = document.getElementById('inputYear').value.trim();
+      const modelVal = document.getElementById('inputModelCode').value.trim();
+      const makerVal = document.getElementById('inputMaker').value;
+
+      garageInfo = {
+        maker: makerVal,
+        name: nameVal,
+        year: yearVal,
+        modelCode: modelVal,
+        roadPsi: document.getElementById('inputRoadPsi').value.trim() || '未設定',
+        dirtPsi: document.getElementById('inputDirtPsi').value.trim() || '未設定'
+      };
+      localStorage.setItem('motoGarage', JSON.stringify(garageInfo));
+
+      // 未登録バイクの自動学習
+      if (!bikeCatalog[nameVal] && nameVal !== 'マイバイク') {
+        const yrNum = parseInt(yearVal.replace(/[^0-9]/g, ''), 10) || CURRENT_YEAR;
+        customLearnedBikes[nameVal] = {
+          maker: makerVal,
+          aliases: [nameVal.toLowerCase()],
+          generations: [{ startYear: yrNum, endYear: yrNum, models: modelVal ? [modelVal] : [] }]
+        };
+        localStorage.setItem('motoLearnedBikes', JSON.stringify(customLearnedBikes));
+        bikeCatalog[nameVal] = customLearnedBikes[nameVal];
+      }
+
+      renderGarage();
+      document.getElementById('garageEditForm').style.display = 'none';
+    }
+
+    function toggleFuelInput() {
+      const cat = document.getElementById('category').value;
+      const fuelGroup = document.getElementById('fuelGroup');
+      const distLabel = document.getElementById('distanceLabel');
+      if (cat === 'fuel') {
+        fuelGroup.style.display = 'block';
+        distLabel.textContent = 'トリップ距離 (km)';
+      } else {
+        fuelGroup.style.display = 'none';
+        distLabel.textContent = '走行距離 (km) ※整備のみは 0';
+      }
+    }
+
+    function setFilter(cat, btnElement) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      renderLogs();
+    }
 
     let logs = JSON.parse(localStorage.getItem('motoLogs')) || [];
 
@@ -206,22 +844,22 @@
       const list = document.getElementById('logList');
       list.innerHTML = '';
       let totalDist = 0;
+      let totalFuelDist = 0;
+      let totalFuelLiters = 0;
 
-      // 最新順に並んでいる logs を古い順からたどって「最後のオイル交換以降の負荷距離」を計算
       let oilLoad = 0;
       const chronologicalLogs = [...logs].reverse();
       chronologicalLogs.forEach(log => {
         const dist = Number(log.distance) || 0;
         if (log.category === 'oil') {
-          oilLoad = 0; // オイル交換でリセット
+          oilLoad = 0;
         } else if (log.category === 'enduro') {
-          oilLoad += dist * 2; // エンデューロは負荷2倍
+          oilLoad += dist * 2;
         } else if (log.category === 'touring') {
           oilLoad += dist;
         }
       });
 
-      // メーター表示の更新
       document.getElementById('oilLoadDist').textContent = oilLoad.toLocaleString();
       const percent = Math.min((oilLoad / OIL_LIMIT) * 100, 100);
       const bar = document.getElementById('oilProgressBar');
@@ -239,14 +877,34 @@
         alertBanner.style.display = 'none';
       }
 
-      // 一覧の描画
       logs.forEach((log, index) => {
-        totalDist += Number(log.distance);
+        const dist = Number(log.distance) || 0;
+        const fuel = Number(log.fuel) || 0;
+
+        if (log.category !== 'fuel') {
+          totalDist += dist;
+        }
+        if (log.category === 'fuel' && dist > 0 && fuel > 0) {
+          totalFuelDist += dist;
+          totalFuelLiters += fuel;
+        }
+
+        if (currentFilter !== 'all' && log.category !== currentFilter) {
+          return;
+        }
+
         let badgeClass = 'badge-maint';
         let catName = '整備';
         if (log.category === 'touring') { badgeClass = 'badge-touring'; catName = 'ツーリング'; }
         else if (log.category === 'enduro') { badgeClass = 'badge-enduro'; catName = 'エンデューロ'; }
-        else if (log.category === 'oil') { badgeClass = 'badge-oil'; catName = 'オイル交換'; }
+        else if (log.category === 'fuel') { badgeClass = 'badge-fuel'; catName = '⛽ 給油'; }
+        else if (log.category === 'oil') { badgeClass = 'badge-oil'; catName = '🛢️ オイル交換'; }
+
+        let subInfo = `${log.date} / ${dist} km`;
+        if (log.category === 'fuel' && fuel > 0) {
+          const kmPerL = dist > 0 ? (dist / fuel).toFixed(1) : '--';
+          subInfo = `${log.date} / トリップ ${dist} km / 給油 ${fuel} L（燃費: ${kmPerL} km/L）`;
+        }
 
         const div = document.createElement('div');
         div.className = 'log-item';
@@ -254,7 +912,7 @@
           <button class="delete-btn" onclick="deleteLog(${index})">削除</button>
           <div>
             <span class="badge ${badgeClass}">${catName}</span>
-            <small style="color:#8b949e;">${log.date} / ${log.distance} km</small>
+            <small style="color:#8b949e;">${subInfo}</small>
           </div>
           <h3 style="margin: 8px 0 4px;">${log.title}</h3>
           <p style="margin: 0; font-size: 0.9rem; color: #c9d1d9; white-space: pre-wrap;">${log.memo}</p>
@@ -263,6 +921,7 @@
       });
 
       document.getElementById('totalDistance').textContent = totalDist.toLocaleString();
+      document.getElementById('avgFuel').textContent = totalFuelLiters > 0 ? (totalFuelDist / totalFuelLiters).toFixed(1) : '--';
       document.getElementById('totalCount').textContent = logs.length;
     }
 
@@ -271,6 +930,7 @@
       const category = document.getElementById('category').value;
       const title = document.getElementById('title').value.trim();
       const distance = document.getElementById('distance').value || 0;
+      const fuel = category === 'fuel' ? (document.getElementById('fuelAmount').value || 0) : 0;
       const memo = document.getElementById('memo').value.trim();
 
       if (!title) {
@@ -278,11 +938,12 @@
         return;
       }
 
-      logs.unshift({ date, category, title, distance, memo });
+      logs.unshift({ date, category, title, distance, fuel, memo });
       localStorage.setItem('motoLogs', JSON.stringify(logs));
 
       document.getElementById('title').value = '';
       document.getElementById('distance').value = '0';
+      document.getElementById('fuelAmount').value = '0';
       document.getElementById('memo').value = '';
       renderLogs();
     }
@@ -295,6 +956,8 @@
       }
     }
 
+    loadBikeCatalog();
+    renderGarage();
     renderLogs();
   </script>
 </body>

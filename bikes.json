@@ -1,0 +1,1355 @@
+{
+  "CRF250L": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2012, "endYear": 2016, "models": ["JBK-MD38"] },
+      { "startYear": 2017, "endYear": 2020, "models": ["2BK-MD44"] },
+      { "startYear": 2021, "endYear": "current", "models": ["2BK-MD47", "8BK-MD47"] }
+    ]
+  },
+  "CRF250RALLY": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2017, "endYear": 2020, "models": ["2BK-MD44"] },
+      { "startYear": 2021, "endYear": "current", "models": ["2BK-MD47", "8BK-MD47"] }
+    ]
+  },
+  "CRF150L": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["KE03"] }
+    ]
+  },
+  "CRF125F (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2014, "endYear": "current", "models": ["JE03 (競技専用)"] }
+    ]
+  },
+  "CRF150R (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2007, "endYear": "current", "models": ["KE03 (競技専用)"] }
+    ]
+  },
+  "CRF250R (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2004, "endYear": 2009, "models": ["ME10 (キャブ・競技専用)"] },
+      { "startYear": 2010, "endYear": 2017, "models": ["ME10 (FI・競技専用)"] },
+      { "startYear": 2018, "endYear": "current", "models": ["ME12 (競技専用)"] }
+    ]
+  },
+  "CRF250RX (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2019, "endYear": "current", "models": ["ME12 (エンデューロ競技専用)"] }
+    ]
+  },
+  "CRF450R (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2002, "endYear": 2008, "models": ["PE05 (キャブ・競技専用)"] },
+      { "startYear": 2009, "endYear": 2016, "models": ["PE05 (FI・競技専用)"] },
+      { "startYear": 2017, "endYear": "current", "models": ["PE07 (競技専用)"] }
+    ]
+  },
+  "CRF450RX (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["PE07 (エンデューロ競技専用)"] }
+    ]
+  },
+  "CRF450L": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2019, "endYear": 2020, "models": ["2BL-PD11"] }
+    ]
+  },
+  "XR250": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1995, "endYear": 2002, "models": ["MD30 (正立フォーク)"] },
+      { "startYear": 2003, "endYear": 2007, "models": ["BA-MD30 (倒立フォーク)"] }
+    ]
+  },
+  "XR250モタード": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2003, "endYear": 2007, "models": ["BA-MD30"] }
+    ]
+  },
+  "XR250 BAJA": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1995, "endYear": 2004, "models": ["MD30 / BA-MD30"] }
+    ]
+  },
+  "XR400R (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1996, "endYear": 2004, "models": ["NE03 (競技専用)"] }
+    ]
+  },
+  "XR400モタード": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2005, "endYear": 2008, "models": ["BC-ND08"] }
+    ]
+  },
+  "XLR250R": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1985, "endYear": 1994, "models": ["MD16", "MD20", "MD22"] }
+    ]
+  },
+  "CRM250R": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1989, "endYear": 1996, "models": ["MD24"] }
+    ]
+  },
+  "CRM250AR": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1997, "endYear": 1999, "models": ["MD32"] }
+    ]
+  },
+  "SL230": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1997, "endYear": 2007, "models": ["MD33 / BA-MD33"] }
+    ]
+  },
+  "FTR223": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2000, "endYear": 2008, "models": ["BA-MC34"] }
+    ]
+  },
+  "CRF1000L アフリカツイン": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2016, "endYear": 2019, "models": ["EBL-SD04", "2BL-SD04"] }
+    ]
+  },
+  "CRF1100L アフリカツイン": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["8BL-SD10", "8BL-SD15"] }
+    ]
+  },
+  "XL750 トランザルプ": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2023, "endYear": "current", "models": ["8BL-RD16"] }
+    ]
+  },
+  "400X": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2013, "endYear": 2018, "models": ["EBL-NC47"] },
+      { "startYear": 2019, "endYear": 2023, "models": ["2BL-NC56", "8BL-NC56"] }
+    ]
+  },
+  "NX400": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2024, "endYear": "current", "models": ["8BL-NC65"] }
+    ]
+  },
+  "CBR250RR": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1990, "endYear": 1999, "models": ["MC22 (4気筒)"] },
+      { "startYear": 2017, "endYear": 2022, "models": ["2BK-MC51"] },
+      { "startYear": 2023, "endYear": "current", "models": ["8BK-MC51"] }
+    ]
+  },
+  "CBR250RR (レースベース車)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["MC51 (HRCレースベース専用)"] }
+    ]
+  },
+  "CBR250R": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2011, "endYear": 2017, "models": ["JBK-MC41"] }
+    ]
+  },
+  "CBR400R": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2013, "endYear": 2018, "models": ["EBL-NC47"] },
+      { "startYear": 2019, "endYear": 2023, "models": ["2BL-NC56", "8BL-NC56"] },
+      { "startYear": 2024, "endYear": "current", "models": ["8BL-NC65"] }
+    ]
+  },
+  "CBR600RR": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2003, "endYear": 2006, "models": ["BC-PC37"] },
+      { "startYear": 2007, "endYear": 2016, "models": ["EBL-PC40"] },
+      { "startYear": 2020, "endYear": "current", "models": ["2BL-PC40", "8BL-PC40"] }
+    ]
+  },
+  "CBR600RR (レースベース車)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2007, "endYear": "current", "models": ["PC40 (HRCレースベース専用)"] }
+    ]
+  },
+  "CBR1000RR": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2004, "endYear": 2007, "models": ["BC-SC57"] },
+      { "startYear": 2008, "endYear": 2016, "models": ["EBL-SC59"] },
+      { "startYear": 2017, "endYear": 2019, "models": ["2BL-SC77"] }
+    ]
+  },
+  "CBR1000RR-R FIREBLADE": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["2BL-SC82", "8BL-SC82"] }
+    ]
+  },
+  "CBR1000RR-R (レースベース車)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["SC82 (HRCレースベース専用)"] }
+    ]
+  },
+  "NSR250R": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1986, "endYear": 1987, "models": ["MC16"] },
+      { "startYear": 1988, "endYear": 1989, "models": ["MC18"] },
+      { "startYear": 1990, "endYear": 1993, "models": ["MC21"] },
+      { "startYear": 1994, "endYear": 1999, "models": ["MC28"] }
+    ]
+  },
+  "NSR50": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1987, "endYear": 1999, "models": ["AC10"] }
+    ]
+  },
+  "NSF100 (競技専用)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2006, "endYear": "current", "models": ["HR01 (HRC競技専用)"] }
+    ]
+  },
+  "CB400SF": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1992, "endYear": 1998, "models": ["NC31"] },
+      { "startYear": 1999, "endYear": 2007, "models": ["BC-NC39"] },
+      { "startYear": 2008, "endYear": 2022, "models": ["EBL-NC42", "2BL-NC42"] }
+    ]
+  },
+  "CB400SB": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2005, "endYear": 2007, "models": ["BC-NC39"] },
+      { "startYear": 2008, "endYear": 2022, "models": ["EBL-NC42", "2BL-NC42"] }
+    ]
+  },
+  "CB250R": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2018, "endYear": "current", "models": ["2BK-MC52", "8BK-MC52"] }
+    ]
+  },
+  "CB1000R": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2018, "endYear": 2024, "models": ["2BL-SC80", "8BL-SC80"] }
+    ]
+  },
+  "CB1300SF": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1998, "endYear": 2002, "models": ["SC40"] },
+      { "startYear": 2003, "endYear": "current", "models": ["BC-SC54", "EBL-SC54", "2BL-SC54", "8BL-SC54"] }
+    ]
+  },
+  "CB1300SB": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2005, "endYear": "current", "models": ["BC-SC54", "EBL-SC54", "2BL-SC54", "8BL-SC54"] }
+    ]
+  },
+  "CB1100": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2010, "endYear": 2022, "models": ["EBL-SC65", "2BL-SC65"] }
+    ]
+  },
+  "CB750 (RC42)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1992, "endYear": 2008, "models": ["RC42", "BC-RC42"] }
+    ]
+  },
+  "CB750F": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1979, "endYear": 1983, "models": ["RC04"] }
+    ]
+  },
+  "CB750Four": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1970, "endYear": 1978, "models": ["CB750K0〜K7"] }
+    ]
+  },
+  "CBX400F": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1981, "endYear": 1985, "models": ["NC07"] }
+    ]
+  },
+  "CBR400F": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1983, "endYear": 1986, "models": ["NC17"] }
+    ]
+  },
+  "ホーネット250": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1996, "endYear": 2007, "models": ["MC31", "BA-MC31"] }
+    ]
+  },
+  "VTR250": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1998, "endYear": 2017, "models": ["MC33", "BA-MC33", "JBK-MC33"] }
+    ]
+  },
+  "ジェイド (JADE)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1991, "endYear": 1996, "models": ["MC23"] }
+    ]
+  },
+  "レブル250": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1985, "endYear": 1999, "models": ["MC13"] },
+      { "startYear": 2017, "endYear": 2022, "models": ["2BK-MC49"] },
+      { "startYear": 2023, "endYear": "current", "models": ["8BK-MC49"] }
+    ]
+  },
+  "レブル500": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["2BL-PC60", "8BL-PC60"] }
+    ]
+  },
+  "レブル1100": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2021, "endYear": "current", "models": ["8BL-SC83"] }
+    ]
+  },
+  "GB350": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2021, "endYear": "current", "models": ["2BL-NC59", "8BL-NC59"] }
+    ]
+  },
+  "GB350S": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2021, "endYear": "current", "models": ["2BL-NC59", "8BL-NC59"] }
+    ]
+  },
+  "CL250": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2023, "endYear": "current", "models": ["8BK-MC57"] }
+    ]
+  },
+  "CL500": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2023, "endYear": "current", "models": ["8BL-PC68"] }
+    ]
+  },
+  "スーパーカブ50": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1970, "endYear": 2007, "models": ["C50", "AA01 (キャブ)"] },
+      { "startYear": 2008, "endYear": 2017, "models": ["JBH-AA01", "JBH-AA04"] },
+      { "startYear": 2018, "endYear": 2025, "models": ["2BH-AA09"] }
+    ]
+  },
+  "スーパーカブ110": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2009, "endYear": 2017, "models": ["EBJ-JA07", "EBJ-JA10"] },
+      { "startYear": 2018, "endYear": "current", "models": ["2BJ-JA44", "8BJ-JA59"] }
+    ]
+  },
+  "スーパーカブC125": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2018, "endYear": "current", "models": ["2BJ-JA48", "8BJ-JA58", "8BJ-JA71"] }
+    ]
+  },
+  "クロスカブ110": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2013, "endYear": 2017, "models": ["EBJ-JA10"] },
+      { "startYear": 2018, "endYear": "current", "models": ["2BJ-JA45", "8BJ-JA60"] }
+    ]
+  },
+  "CT125 ハンターカブ": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["2BJ-JA55", "8BJ-JA65"] }
+    ]
+  },
+  "モンキー": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 1970, "endYear": 2007, "models": ["Z50J", "BA-AB27"] },
+      { "startYear": 2009, "endYear": 2017, "models": ["JBH-AB27"] }
+    ]
+  },
+  "モンキー125": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2018, "endYear": "current", "models": ["2BJ-JB02", "8BJ-JB03", "8BJ-JB05"] }
+    ]
+  },
+  "ダックス125": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2022, "endYear": "current", "models": ["8BJ-JB04", "8BJ-JB06"] }
+    ]
+  },
+  "グロム (GROM)": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2013, "endYear": 2020, "models": ["EBJ-JC61", "2BJ-JC75"] },
+      { "startYear": 2021, "endYear": "current", "models": ["2BJ-JC92", "8BJ-JC92"] }
+    ]
+  },
+  "エイプ50": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2001, "endYear": 2017, "models": ["BA-AC16", "JBH-AC16"] }
+    ]
+  },
+  "エイプ100": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2002, "endYear": 2016, "models": ["BC-HC07", "EBJ-HC13"] }
+    ]
+  },
+  "PCX125": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2010, "endYear": 2017, "models": ["EBJ-JF28", "EBJ-JF56"] },
+      { "startYear": 2018, "endYear": "current", "models": ["2BJ-JF81", "2BJ-JK05", "8BJ-JK05"] }
+    ]
+  },
+  "PCX160": {
+    "maker": "HONDA",
+    "generations": [
+      { "startYear": 2021, "endYear": "current", "models": ["2BK-KF47", "8BK-KF47"] }
+    ]
+  },
+  "セロー250": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2005, "endYear": 2007, "models": ["BA-DG11J"] },
+      { "startYear": 2008, "endYear": 2017, "models": ["JBK-DG17J"] },
+      { "startYear": 2018, "endYear": 2020, "models": ["2BK-DG31J"] }
+    ]
+  },
+  "セロー225": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1985, "endYear": 1993, "models": ["1KH", "3RW"] },
+      { "startYear": 1993, "endYear": 1999, "models": ["4JG"] },
+      { "startYear": 2000, "endYear": 2004, "models": ["BA-DG08J"] }
+    ]
+  },
+  "WR250R": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2007, "endYear": 2017, "models": ["JBK-DG15J"] }
+    ]
+  },
+  "WR250X": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2007, "endYear": 2017, "models": ["JBK-DG15J"] }
+    ]
+  },
+  "WR250F (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2001, "endYear": 2014, "models": ["CG11W / CG24W / CG30W (競技専用)"] },
+      { "startYear": 2015, "endYear": 2019, "models": ["CG34C (競技専用)"] },
+      { "startYear": 2020, "endYear": "current", "models": ["B7B / B4S (競技専用)"] }
+    ]
+  },
+  "YZ250FX (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2015, "endYear": 2019, "models": ["CG34C (競技専用)"] },
+      { "startYear": 2020, "endYear": 2023, "models": ["B29 / B7B (競技専用)"] },
+      { "startYear": 2024, "endYear": "current", "models": ["B4S (競技専用)"] }
+    ]
+  },
+  "YZ450FX (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2016, "endYear": "current", "models": ["競技専用"] }
+    ]
+  },
+  "YZ250F (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2001, "endYear": "current", "models": ["競技専用"] }
+    ]
+  },
+  "YZ450F (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2003, "endYear": "current", "models": ["競技専用"] }
+    ]
+  },
+  "YZ125X (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2017, "endYear": 2022, "models": ["CE16C (2スト・競技専用)"] },
+      { "startYear": 2023, "endYear": "current", "models": ["B4U (2スト・競技専用)"] }
+    ]
+  },
+  "YZ250X (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2016, "endYear": "current", "models": ["CG36C (2スト・競技専用)"] }
+    ]
+  },
+  "YZ125 (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1974, "endYear": "current", "models": ["2ストモトクロッサー"] }
+    ]
+  },
+  "YZ250 (競技専用)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1974, "endYear": "current", "models": ["2ストモトクロッサー"] }
+    ]
+  },
+  "トリッカー (XG250)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2004, "endYear": 2007, "models": ["BA-DG10J"] },
+      { "startYear": 2008, "endYear": 2017, "models": ["JBK-DG16J"] },
+      { "startYear": 2018, "endYear": 2018, "models": ["2BK-DG32J"] }
+    ]
+  },
+  "DT200WR": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1991, "endYear": 1996, "models": ["3XP"] }
+    ]
+  },
+  "DT230 LANZA": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1997, "endYear": 1999, "models": ["4TP"] }
+    ]
+  },
+  "TW200": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1987, "endYear": 2001, "models": ["2JL", "BA-DG07J"] }
+    ]
+  },
+  "TW225": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2002, "endYear": 2007, "models": ["BA-DG09J"] }
+    ]
+  },
+  "テネレ700 (Tenere 700)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["2BL-DM09J", "8BL-DM13J"] }
+    ]
+  },
+  "YZF-R1": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1998, "endYear": 2001, "models": ["4XV", "5JJ"] },
+      { "startYear": 2002, "endYear": 2006, "models": ["5PW", "5VY"] },
+      { "startYear": 2007, "endYear": 2014, "models": ["4C8", "14B"] },
+      { "startYear": 2015, "endYear": 2019, "models": ["2CR", "B3L"] },
+      { "startYear": 2020, "endYear": "current", "models": ["8BL-RN65J"] }
+    ]
+  },
+  "YZF-R1M": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2015, "endYear": 2019, "models": ["2KS"] },
+      { "startYear": 2020, "endYear": "current", "models": ["8BL-RN65J"] }
+    ]
+  },
+  "YZF-R1 (レースベース車)": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2015, "endYear": "current", "models": ["競技専用レースベース"] }
+    ]
+  },
+  "YZF-R6": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1999, "endYear": 2005, "models": ["5EB", "5SL"] },
+      { "startYear": 2006, "endYear": 2016, "models": ["2C0", "13S"] },
+      { "startYear": 2017, "endYear": "current", "models": ["BN6 (レースベース継続)"] }
+    ]
+  },
+  "YZF-R7": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2022, "endYear": "current", "models": ["8BL-RM39J"] }
+    ]
+  },
+  "YZF-R3": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2015, "endYear": 2018, "models": ["EBL-RH07J"] },
+      { "startYear": 2019, "endYear": "current", "models": ["2BL-RH13J", "8BL-RH21J"] }
+    ]
+  },
+  "YZF-R25": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2015, "endYear": 2018, "models": ["JBK-RG10J"] },
+      { "startYear": 2019, "endYear": "current", "models": ["2BK-RG43J", "8BK-RG74J"] }
+    ]
+  },
+  "YZF-R125": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2023, "endYear": "current", "models": ["8BJ-RE45J"] }
+    ]
+  },
+  "MT-25": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2015, "endYear": 2019, "models": ["JBK-RG10J"] },
+      { "startYear": 2020, "endYear": "current", "models": ["2BK-RG43J", "8BK-RG74J"] }
+    ]
+  },
+  "MT-03": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2015, "endYear": 2019, "models": ["EBL-RH07J"] },
+      { "startYear": 2020, "endYear": "current", "models": ["2BL-RH13J", "8BL-RH21J"] }
+    ]
+  },
+  "MT-07": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2014, "endYear": 2020, "models": ["EBL-RM07J", "2BL-RM19J"] },
+      { "startYear": 2021, "endYear": "current", "models": ["8BL-RM33J"] }
+    ]
+  },
+  "MT-09": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2014, "endYear": 2020, "models": ["EBL-RN34J", "2BL-RN52J"] },
+      { "startYear": 2021, "endYear": 2023, "models": ["8BL-RN69J"] },
+      { "startYear": 2024, "endYear": "current", "models": ["8BL-RN87J"] }
+    ]
+  },
+  "MT-10": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2017, "endYear": 2021, "models": ["2BL-RN50J"] },
+      { "startYear": 2022, "endYear": "current", "models": ["8BL-RN78J"] }
+    ]
+  },
+  "XSR700": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["2BL-RM22J", "8BL-RM41J"] }
+    ]
+  },
+  "XSR900": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2016, "endYear": 2021, "models": ["EBL-RN46J", "2BL-RN56J"] },
+      { "startYear": 2022, "endYear": "current", "models": ["8BL-RN80J"] }
+    ]
+  },
+  "SR400": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1978, "endYear": 2000, "models": ["2H6", "1JR"] },
+      { "startYear": 2001, "endYear": 2008, "models": ["BC-RH01J"] },
+      { "startYear": 2010, "endYear": 2017, "models": ["EBL-RH03J"] },
+      { "startYear": 2018, "endYear": 2021, "models": ["2BL-RH16J"] }
+    ]
+  },
+  "ドラッグスター250": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2000, "endYear": 2007, "models": ["BA-VG02J"] },
+      { "startYear": 2008, "endYear": 2017, "models": ["JBK-VG05J"] }
+    ]
+  },
+  "ドラッグスター400": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1996, "endYear": 2008, "models": ["4TR", "BC-VH01J"] },
+      { "startYear": 2010, "endYear": 2017, "models": ["EBL-VH02J"] }
+    ]
+  },
+  "XJR400 / XJR400R": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1993, "endYear": 2000, "models": ["4HM"] },
+      { "startYear": 2001, "endYear": 2008, "models": ["BC-RH02J"] }
+    ]
+  },
+  "XJR1300": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1998, "endYear": 2006, "models": ["RP01J", "BC-RP03J"] },
+      { "startYear": 2007, "endYear": 2015, "models": ["EBL-RP17J"] }
+    ]
+  },
+  "RZ250": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1980, "endYear": 1982, "models": ["4L3"] }
+    ]
+  },
+  "TZR250": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 1985, "endYear": 1988, "models": ["1KT", "2XT"] },
+      { "startYear": 1989, "endYear": 1990, "models": ["3MA (後方排気)"] },
+      { "startYear": 1991, "endYear": 1999, "models": ["3XV (V型)"] }
+    ]
+  },
+  "シグナスX": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2003, "endYear": 2015, "models": ["SE12J", "SE44J"] },
+      { "startYear": 2016, "endYear": 2021, "models": ["EBJ-SEA5J", "2BJ-SED8J"] }
+    ]
+  },
+  "シグナス グリファス": {
+    "maker": "YAMAHA",
+    "generations": [
+      { "startYear": 2021, "endYear": "current", "models": ["8BJ-SEJ4J"] }
+    ]
+  },
+  "GSR400": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2006, "endYear": 2007, "models": ["BC-GK7DA"] },
+      { "startYear": 2008, "endYear": 2017, "models": ["EBL-GK7EA"] }
+    ]
+  },
+  "GSR250": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2012, "endYear": 2017, "models": ["JBK-GJ55D"] }
+    ]
+  },
+  "GSR750": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2013, "endYear": 2016, "models": ["EBL-GR7NA"] }
+    ]
+  },
+  "DR-Z400S": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2000, "endYear": 2004, "models": ["BC-SK43A"] },
+      { "startYear": 2005, "endYear": 2009, "models": ["BC-SK44A"] }
+    ]
+  },
+  "DR-Z400SM": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2005, "endYear": 2009, "models": ["BC-SK44A"] }
+    ]
+  },
+  "DR-Z4S / DR-Z4SM": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2025, "endYear": "current", "models": ["新型FIモデル"] }
+    ]
+  },
+  "ジェベル250XC": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 1996, "endYear": 2008, "models": ["SJ45A", "BA-SJ45A"] }
+    ]
+  },
+  "ジェベル200": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 1993, "endYear": 2005, "models": ["SH42A", "BA-SH42A"] }
+    ]
+  },
+  "RMX250S": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 1992, "endYear": 1999, "models": ["SJ13A", "SJ14A"] }
+    ]
+  },
+  "RM-Z250 (競技専用)": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2004, "endYear": "current", "models": ["RJ41A / RJ42A (競技専用)"] }
+    ]
+  },
+  "RM-Z450 (競技専用)": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2005, "endYear": "current", "models": ["競技専用"] }
+    ]
+  },
+  "グラストラッカー / ビッグボーイ": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2000, "endYear": 2007, "models": ["BA-NJ47A", "BA-NJ4AA"] },
+      { "startYear": 2008, "endYear": 2017, "models": ["JBK-NJ4DA"] }
+    ]
+  },
+  "ST250 / Eタイプ": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2003, "endYear": 2007, "models": ["BA-NJ4AA"] },
+      { "startYear": 2008, "endYear": 2017, "models": ["JBK-NJ4CA"] }
+    ]
+  },
+  "Vストローム250": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["2BK-DS11A", "8BK-DS12E"] }
+    ]
+  },
+  "Vストローム250SX": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2023, "endYear": "current", "models": ["8BK-EL11L"] }
+    ]
+  },
+  "Vストローム650": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2012, "endYear": "current", "models": ["VP56A", "2BL-C733A", "8BL-C733M"] }
+    ]
+  },
+  "Vストローム1050": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["8BL-EF11M"] }
+    ]
+  },
+  "GSX250R": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["2BK-DN11A", "8BK-DN12B"] }
+    ]
+  },
+  "ジクサー150": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2017, "endYear": "current", "models": ["2BK-NG4BG", "2BK-ED13N", "8BK-ED131"] }
+    ]
+  },
+  "ジクサー250": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["2BK-ED22B", "8BK-ED22Y"] }
+    ]
+  },
+  "ジクサーSF250": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["2BK-ED22B", "8BK-ED22Y"] }
+    ]
+  },
+  "SV650": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2016, "endYear": "current", "models": ["2BL-VP55B", "8BL-VP55E"] }
+    ]
+  },
+  "SV650X": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2018, "endYear": "current", "models": ["2BL-VP55B", "8BL-VP55E"] }
+    ]
+  },
+  "GSX-S1000": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2015, "endYear": 2020, "models": ["EBL-GT79A", "2BL-GT79B"] },
+      { "startYear": 2021, "endYear": "current", "models": ["8BL-EK1AA"] }
+    ]
+  },
+  "KATANA (新型)": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2019, "endYear": 2021, "models": ["2BL-GT79B"] },
+      { "startYear": 2022, "endYear": "current", "models": ["8BL-EK1AA"] }
+    ]
+  },
+  "GSX1100S KATANA": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 1981, "endYear": 2000, "models": ["GS110X", "GU76A"] }
+    ]
+  },
+  "GSX-R1000 / R1000R": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2001, "endYear": 2016, "models": ["GT74A〜GT78A"] },
+      { "startYear": 2017, "endYear": "current", "models": ["2BL-DM11G", "8BL-DM11G"] }
+    ]
+  },
+  "GSX-R600": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 1997, "endYear": "current", "models": ["GN7BA / GN7CA / GN7DA"] }
+    ]
+  },
+  "ハヤブサ (GSX1300R)": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 1999, "endYear": 2007, "models": ["GW71A (初期型)"] },
+      { "startYear": 2008, "endYear": 2020, "models": ["GX72A", "GX72B (2代目)"] },
+      { "startYear": 2021, "endYear": "current", "models": ["8BL-EJ11A (3代目)"] }
+    ]
+  },
+  "GSX400 インパルス": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 1994, "endYear": 2008, "models": ["GK79A", "BC-GK7CA"] }
+    ]
+  },
+  "アドレスV125 / V125G / V125S": {
+    "maker": "SUZUKI",
+    "generations": [
+      { "startYear": 2005, "endYear": 2017, "models": ["CF46A", "EBJ-CF4EA", "EBJ-CF4MA"] }
+    ]
+  },
+  "KLX230": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2020, "endYear": 2022, "models": ["2BK-LX230A"] },
+      { "startYear": 2024, "endYear": "current", "models": ["8BK-LX230A"] }
+    ]
+  },
+  "KLX230S": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2022, "endYear": "current", "models": ["2BK-LX230A", "8BK-LX230A"] }
+    ]
+  },
+  "KLX230SM": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2022, "endYear": "current", "models": ["2BK-LX230A", "8BK-LX232A"] }
+    ]
+  },
+  "KLX230R (競技専用)": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["LX230E (競技専用)"] }
+    ]
+  },
+  "KLX250": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1993, "endYear": 2007, "models": ["LX250E", "BA-LX250E"] },
+      { "startYear": 2008, "endYear": 2016, "models": ["JBK-LX250S"] }
+    ]
+  },
+  "Dトラッカー / DトラッカーX": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1998, "endYear": 2007, "models": ["LX250E", "BA-LX250E"] },
+      { "startYear": 2008, "endYear": 2016, "models": ["JBK-LX250V (X)"] }
+    ]
+  },
+  "KLX125": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2010, "endYear": 2016, "models": ["EBJ-LX125C"] }
+    ]
+  },
+  "Dトラッカー125": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2010, "endYear": 2016, "models": ["EBJ-LX125D"] }
+    ]
+  },
+  "KX250 / KX250X (競技専用)": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2004, "endYear": "current", "models": ["競技専用"] }
+    ]
+  },
+  "KX450 / KX450X (競技専用)": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2006, "endYear": "current", "models": ["競技専用"] }
+    ]
+  },
+  "KDX220SR": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1994, "endYear": 1999, "models": ["DX220B"] }
+    ]
+  },
+  "スーパーシェルパ": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1997, "endYear": 2007, "models": ["KL250G", "BA-KL250H"] }
+    ]
+  },
+  "250TR": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2002, "endYear": 2006, "models": ["BA-BJ250F"] },
+      { "startYear": 2007, "endYear": 2013, "models": ["JBK-BJ250F"] }
+    ]
+  },
+  "エストレヤ (ESTRELLA)": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1992, "endYear": 2006, "models": ["BJ250A", "BA-BJ250A"] },
+      { "startYear": 2007, "endYear": 2017, "models": ["JBK-BJ250A"] }
+    ]
+  },
+  "W650": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1999, "endYear": 2008, "models": ["EJ650A", "BC-EJ650A"] }
+    ]
+  },
+  "W800 / STREET / CAFE": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2011, "endYear": 2016, "models": ["EBL-EJ800A"] },
+      { "startYear": 2019, "endYear": "current", "models": ["2BL-EJ800B", "8BL-EJ800E"] }
+    ]
+  },
+  "Ninja 250R": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2008, "endYear": 2012, "models": ["JBK-EX250K"] }
+    ]
+  },
+  "Ninja 250": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2013, "endYear": 2017, "models": ["JBK-EX250L"] },
+      { "startYear": 2018, "endYear": "current", "models": ["2BK-EX250P", "8BK-EX250Y"] }
+    ]
+  },
+  "Ninja 400": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2014, "endYear": 2017, "models": ["EBL-EX400E"] },
+      { "startYear": 2018, "endYear": "current", "models": ["2BL-EX400G", "8BL-EX400L"] }
+    ]
+  },
+  "Ninja ZX-25R": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2020, "endYear": "current", "models": ["2BK-ZX250E", "8BK-ZX250H"] }
+    ]
+  },
+  "Ninja ZX-4R / ZX-4RR": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2023, "endYear": "current", "models": ["8BL-ZX400P"] }
+    ]
+  },
+  "Ninja ZX-6R": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2004, "endYear": 2018, "models": ["ZX600P", "ZX636F"] },
+      { "startYear": 2019, "endYear": "current", "models": ["2BL-ZX636G", "8BL-ZX636J"] }
+    ]
+  },
+  "Ninja ZX-10R": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2004, "endYear": 2020, "models": ["ZXT00C〜S", "2BL-ZXT02E"] },
+      { "startYear": 2021, "endYear": "current", "models": ["8BL-ZXT02L"] }
+    ]
+  },
+  "Z250": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2013, "endYear": 2017, "models": ["JBK-ER250C"] },
+      { "startYear": 2019, "endYear": "current", "models": ["2BK-EX250P", "8BK-EX250Y"] }
+    ]
+  },
+  "Z400": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2019, "endYear": "current", "models": ["2BL-EX400G", "8BL-EX400L"] }
+    ]
+  },
+  "Z900RS / Z900RS CAFE": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2018, "endYear": "current", "models": ["2BL-ZR900C", "8BL-ZR900K"] }
+    ]
+  },
+  "Z650RS": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2022, "endYear": "current", "models": ["8BL-ER650M"] }
+    ]
+  },
+  "エリミネーター / エリミネーター400": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2023, "endYear": "current", "models": ["8BL-EL400A"] }
+    ]
+  },
+  "ゼファー400": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1989, "endYear": 1995, "models": ["ZR400C"] }
+    ]
+  },
+  "ゼファーχ (カイ)": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1996, "endYear": 2008, "models": ["ZR400C (G1〜G9)"] }
+    ]
+  },
+  "ゼファー750": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1990, "endYear": 2006, "models": ["ZR750C", "BC-ZR750C"] }
+    ]
+  },
+  "ゼファー1100": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1992, "endYear": 2006, "models": ["ZRT10A", "BC-ZRT10A"] }
+    ]
+  },
+  "ZRX400": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1994, "endYear": 2008, "models": ["ZR400E", "BC-ZR400E"] }
+    ]
+  },
+  "ZRX1200 DAEG": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 2009, "endYear": 2016, "models": ["EBL-ZRT20D"] }
+    ]
+  },
+  "バリオス / バリオスII": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1991, "endYear": 1996, "models": ["ZR250A"] },
+      { "startYear": 1997, "endYear": 2007, "models": ["ZR250B", "BA-ZR250B"] }
+    ]
+  },
+  "Z1 (900 Super4)": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1972, "endYear": 1975, "models": ["Z1 / Z1A / Z1B"] }
+    ]
+  },
+  "Z2 (750RS)": {
+    "maker": "KAWASAKI",
+    "generations": [
+      { "startYear": 1973, "endYear": 1975, "models": ["Z2 / Z2A"] }
+    ]
+  },
+  "KTM 150 EXC (2スト)": {
+    "maker": "KTM",
+    "generations": [
+      { "startYear": 2017, "endYear": 2019, "models": ["キャブモデル"] },
+      { "startYear": 2020, "endYear": 2023, "models": ["TPI (インジェクション)"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TBI (電子制御スロットル)"] }
+    ]
+  },
+  "KTM 250 EXC (2スト)": {
+    "maker": "KTM",
+    "generations": [
+      { "startYear": 2008, "endYear": 2017, "models": ["キャブモデル"] },
+      { "startYear": 2018, "endYear": 2023, "models": ["TPI (インジェクション)"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TBI (電子制御スロットル)"] }
+    ]
+  },
+  "KTM 300 EXC (2スト)": {
+    "maker": "KTM",
+    "generations": [
+      { "startYear": 2008, "endYear": 2017, "models": ["キャブモデル"] },
+      { "startYear": 2018, "endYear": 2023, "models": ["TPI (インジェクション)"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TBI (電子制御スロットル)"] }
+    ]
+  },
+  "KTM 250 EXC-F (4スト)": {
+    "maker": "KTM",
+    "generations": [
+      { "startYear": 2012, "endYear": 2019, "models": ["旧フレームFI"] },
+      { "startYear": 2020, "endYear": 2023, "models": ["中期フレームFI"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行フレームFI"] }
+    ]
+  },
+  "KTM 350 EXC-F (4スト)": {
+    "maker": "KTM",
+    "generations": [
+      { "startYear": 2012, "endYear": 2019, "models": ["旧フレームFI"] },
+      { "startYear": 2020, "endYear": 2023, "models": ["中期フレームFI"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行フレームFI"] }
+    ]
+  },
+  "KTM 250 DUKE": {
+    "maker": "KTM",
+    "generations": [
+      { "startYear": 2015, "endYear": 2016, "models": ["初期型"] },
+      { "startYear": 2017, "endYear": 2023, "models": ["2代目"] },
+      { "startYear": 2024, "endYear": "current", "models": ["3代目"] }
+    ]
+  },
+  "KTM 390 DUKE": {
+    "maker": "KTM",
+    "generations": [
+      { "startYear": 2013, "endYear": 2016, "models": ["初期型"] },
+      { "startYear": 2017, "endYear": 2023, "models": ["2代目"] },
+      { "startYear": 2024, "endYear": "current", "models": ["3代目"] }
+    ]
+  },
+  "Husqvarna TE150 (2スト)": {
+    "maker": "Husqvarna",
+    "generations": [
+      { "startYear": 2017, "endYear": 2019, "models": ["キャブモデル"] },
+      { "startYear": 2020, "endYear": 2023, "models": ["TE150i (TPI)"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TE150 (TBI)"] }
+    ]
+  },
+  "Husqvarna TE250 (2スト)": {
+    "maker": "Husqvarna",
+    "generations": [
+      { "startYear": 2014, "endYear": 2017, "models": ["キャブモデル"] },
+      { "startYear": 2018, "endYear": 2023, "models": ["TE250i (TPI)"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TE250 (TBI)"] }
+    ]
+  },
+  "Husqvarna TE300 (2スト)": {
+    "maker": "Husqvarna",
+    "generations": [
+      { "startYear": 2014, "endYear": 2017, "models": ["キャブモデル"] },
+      { "startYear": 2018, "endYear": 2023, "models": ["TE300i (TPI)"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TE300 (TBI)"] }
+    ]
+  },
+  "Husqvarna FE250 (4スト)": {
+    "maker": "Husqvarna",
+    "generations": [
+      { "startYear": 2014, "endYear": 2019, "models": ["旧フレームFI"] },
+      { "startYear": 2020, "endYear": 2023, "models": ["中期フレームFI"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行フレームFI"] }
+    ]
+  },
+  "Husqvarna FE350 (4スト)": {
+    "maker": "Husqvarna",
+    "generations": [
+      { "startYear": 2014, "endYear": 2019, "models": ["旧フレームFI"] },
+      { "startYear": 2020, "endYear": 2023, "models": ["中期フレームFI"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行フレームFI"] }
+    ]
+  },
+  "Husqvarna スヴァルトピレン401": {
+    "maker": "Husqvarna",
+    "generations": [
+      { "startYear": 2018, "endYear": 2023, "models": ["先代モデル"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行モデル"] }
+    ]
+  },
+  "GASGAS EC250 (2スト)": {
+    "maker": "GASGAS",
+    "generations": [
+      { "startYear": 2021, "endYear": 2023, "models": ["TPIモデル"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TBIモデル"] }
+    ]
+  },
+  "GASGAS EC300 (2スト)": {
+    "maker": "GASGAS",
+    "generations": [
+      { "startYear": 2021, "endYear": 2023, "models": ["TPIモデル"] },
+      { "startYear": 2024, "endYear": "current", "models": ["TBIモデル"] }
+    ]
+  },
+  "GASGAS EC250F (4スト)": {
+    "maker": "GASGAS",
+    "generations": [
+      { "startYear": 2021, "endYear": 2023, "models": ["先代FIモデル"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行FIモデル"] }
+    ]
+  },
+  "BETA RR2T 200": {
+    "maker": "BETA",
+    "generations": [
+      { "startYear": 2019, "endYear": "current", "models": ["2ストエンデューロ"] }
+    ]
+  },
+  "BETA RR2T 250": {
+    "maker": "BETA",
+    "generations": [
+      { "startYear": 2013, "endYear": 2019, "models": ["旧フレーム"] },
+      { "startYear": 2020, "endYear": "current", "models": ["現行フレーム"] }
+    ]
+  },
+  "BETA RR2T 300": {
+    "maker": "BETA",
+    "generations": [
+      { "startYear": 2013, "endYear": 2019, "models": ["旧フレーム"] },
+      { "startYear": 2020, "endYear": "current", "models": ["現行フレーム"] }
+    ]
+  },
+  "BETA X-Trainer 250 / 300": {
+    "maker": "BETA",
+    "generations": [
+      { "startYear": 2015, "endYear": "current", "models": ["クロストレイナー"] }
+    ]
+  },
+  "SHERCO 250 SE (2スト)": {
+    "maker": "SHERCO",
+    "generations": [
+      { "startYear": 2015, "endYear": 2023, "models": ["旧フレーム"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行フレーム"] }
+    ]
+  },
+  "SHERCO 300 SE (2スト)": {
+    "maker": "SHERCO",
+    "generations": [
+      { "startYear": 2015, "endYear": 2023, "models": ["旧フレーム"] },
+      { "startYear": 2024, "endYear": "current", "models": ["現行フレーム"] }
+    ]
+  }
+}
