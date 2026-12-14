@@ -23,10 +23,49 @@
       background: #1c2128;
       padding: 15px;
       border-radius: 8px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       border-left: 4px solid #ff6b00;
       display: flex;
       justify-content: space-between;
+    }
+    /* メンテナンスゲージ用スタイル */
+    .maint-card {
+      background: #1c2128;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border: 1px solid #30363d;
+    }
+    .maint-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .progress-bg {
+      background: #0d1117;
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #30363d;
+    }
+    .progress-bar {
+      height: 100%;
+      background: #238636;
+      width: 0%;
+      transition: width 0.3s, background-color 0.3s;
+    }
+    .alert-banner {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: rgba(218, 54, 51, 0.2);
+      border: 1px solid #da3633;
+      color: #ff7b72;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
     }
     .form-card {
       background: #1c2128;
@@ -84,6 +123,7 @@
     }
     .badge-touring { background: #1f6feb; }
     .badge-enduro { background: #da3633; }
+    .badge-oil { background: #d29922; color: #0d1117; }
     .badge-maint { background: #238636; }
     .delete-btn {
       position: absolute;
@@ -107,8 +147,22 @@
   <h1>🏍️ MOTO LOG（バイク活動＆整備記録）</h1>
 
   <div class="summary">
-    <div>累計記録距離: <strong id="totalDistance">0</strong> km</div>
+    <div>累計実走行距離: <strong id="totalDistance">0</strong> km</div>
     <div>記録件数: <strong id="totalCount">0</strong> 件</div>
+  </div>
+
+  <!-- 機能A：オイル交換メンテナンスモニター -->
+  <div class="maint-card">
+    <div class="maint-header">
+      <span>🛢️ オイル交換目安（エンデューロは負荷2倍換算）</span>
+      <span><strong id="oilLoadDist">0</strong> / 1,000 km</span>
+    </div>
+    <div class="progress-bg">
+      <div class="progress-bar" id="oilProgressBar"></div>
+    </div>
+    <div class="alert-banner" id="oilAlert">
+      ⚠️ 負荷換算距離が1,000kmを超えました！そろそろエンジンオイル交換をおすすめします。
+    </div>
   </div>
 
   <div class="form-card">
@@ -119,14 +173,15 @@
     <div class="form-group">
       <label>カテゴリー</label>
       <select id="category">
-        <option value="touring">ツーリング</option>
-        <option value="enduro">エンデューロ・林道</option>
-        <option value="maint">整備・メンテナンス</option>
+        <option value="touring">ツーリング（負荷×1.0）</option>
+        <option value="enduro">エンデューロ・林道（負荷×2.0）</option>
+        <option value="oil">🛢️ オイル交換（距離リセット）</option>
+        <option value="maint">その他整備・メンテナンス</option>
       </select>
     </div>
     <div class="form-group">
       <label>タイトル（コース名や整備内容）</label>
-      <input type="text" id="title" placeholder="例：〇〇林道アタック / オイル＆フィルター交換">
+      <input type="text" id="title" placeholder="例：〇〇林道アタック / エンジンオイル交換">
     </div>
     <div class="form-group">
       <label>走行距離 (km) ※整備のみの場合は 0</label>
@@ -142,8 +197,8 @@
   <div id="logList"></div>
 
   <script>
-    // 今日の日付を初期セット
     document.getElementById('date').valueAsDate = new Date();
+    const OIL_LIMIT = 1000; // オイル交換の目安（換算km）
 
     let logs = JSON.parse(localStorage.getItem('motoLogs')) || [];
 
@@ -152,12 +207,46 @@
       list.innerHTML = '';
       let totalDist = 0;
 
+      // 最新順に並んでいる logs を古い順からたどって「最後のオイル交換以降の負荷距離」を計算
+      let oilLoad = 0;
+      const chronologicalLogs = [...logs].reverse();
+      chronologicalLogs.forEach(log => {
+        const dist = Number(log.distance) || 0;
+        if (log.category === 'oil') {
+          oilLoad = 0; // オイル交換でリセット
+        } else if (log.category === 'enduro') {
+          oilLoad += dist * 2; // エンデューロは負荷2倍
+        } else if (log.category === 'touring') {
+          oilLoad += dist;
+        }
+      });
+
+      // メーター表示の更新
+      document.getElementById('oilLoadDist').textContent = oilLoad.toLocaleString();
+      const percent = Math.min((oilLoad / OIL_LIMIT) * 100, 100);
+      const bar = document.getElementById('oilProgressBar');
+      bar.style.width = percent + '%';
+
+      const alertBanner = document.getElementById('oilAlert');
+      if (oilLoad >= OIL_LIMIT) {
+        bar.style.backgroundColor = '#da3633';
+        alertBanner.style.display = 'block';
+      } else if (oilLoad >= OIL_LIMIT * 0.8) {
+        bar.style.backgroundColor = '#d29922';
+        alertBanner.style.display = 'none';
+      } else {
+        bar.style.backgroundColor = '#238636';
+        alertBanner.style.display = 'none';
+      }
+
+      // 一覧の描画
       logs.forEach((log, index) => {
         totalDist += Number(log.distance);
-        const badgeClass = log.category === 'touring' ? 'badge-touring' :
-                           log.category === 'enduro' ? 'badge-enduro' : 'badge-maint';
-        const catName = log.category === 'touring' ? 'ツーリング' :
-                        log.category === 'enduro' ? 'エンデューロ' : '整備';
+        let badgeClass = 'badge-maint';
+        let catName = '整備';
+        if (log.category === 'touring') { badgeClass = 'badge-touring'; catName = 'ツーリング'; }
+        else if (log.category === 'enduro') { badgeClass = 'badge-enduro'; catName = 'エンデューロ'; }
+        else if (log.category === 'oil') { badgeClass = 'badge-oil'; catName = 'オイル交換'; }
 
         const div = document.createElement('div');
         div.className = 'log-item';
