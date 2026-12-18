@@ -1,7 +1,10 @@
-const CACHE_NAME = 'moto-log-v1.1001';
+const CACHE_NAME = 'moto-log-v1.1002';
 const ASSETS = [
   './',
   './index.html',
+  './style.css',
+  './app.js',
+  './firebase-sync.js',
   './bikes.json',
   './manifest.json'
 ];
@@ -23,11 +26,17 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return res;
       })
       .catch(() => caches.match(event.request))
