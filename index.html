@@ -60,12 +60,34 @@
       border-bottom: 2px solid var(--border-color);
       padding-bottom: 10px;
       margin-bottom: 14px;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     h1 {
       color: var(--accent);
       font-size: 1.4rem;
       margin: 0;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sync-pill {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: auto;
+      white-space: nowrap;
+    }
+    .sync-pill.synced {
+      color: #2da44e;
+      border-color: #2da44e;
     }
     .option-btn {
       background: var(--bg-card);
@@ -79,9 +101,10 @@
       width: auto;
       white-space: nowrap;
     }
-    .option-btn:hover {
+    .option-btn:hover, .sync-pill:hover {
       background: var(--bg-subtle);
     }
+
     /* オプションモーダル */
     .modal-overlay {
       display: none;
@@ -101,10 +124,12 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       padding: 20px;
       box-sizing: border-box;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      max-height: 90vh;
+      overflow-y: auto;
     }
     .modal-header {
       display: flex;
@@ -132,6 +157,81 @@
       background: var(--bg-subtle);
       color: var(--text-main);
     }
+    .modal-divider {
+      border: none;
+      border-top: 1px solid var(--border-color);
+      margin: 18px 0;
+    }
+    .cloud-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .cloud-user-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cloud-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      display: none;
+    }
+    .cloud-btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .google-login-btn {
+      background: #1a73e8;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      border-radius: 6px;
+    }
+    .google-login-btn:hover {
+      background: #1557b0;
+    }
+    .secondary-btn {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+    .secondary-btn:hover {
+      opacity: 0.85;
+    }
+    .danger-outline-btn {
+      background: transparent;
+      color: #e5534b;
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+    .danger-outline-btn:hover {
+      background: #da3633;
+      color: #fff;
+    }
+    .cloud-error {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(218, 54, 51, 0.15);
+      border: 1px solid #da3633;
+      color: #e5534b;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+    }
+
     .theme-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -158,6 +258,7 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 6px;
+      line-height: 1.4;
     }
 
     .bike-tabs {
@@ -483,7 +584,10 @@
 
   <div class="app-header">
     <h1>🏍️ MOTO LOG</h1>
-    <button class="option-btn" onclick="openOptions()">⚙️ オプション</button>
+    <div class="header-actions">
+      <button class="sync-pill" id="headerSyncPill" onclick="openOptions()">☁️ 未ログイン</button>
+      <button class="option-btn" onclick="openOptions()">⚙️ オプション</button>
+    </div>
   </div>
 
   <!-- オプション画面（モーダル） -->
@@ -493,8 +597,44 @@
         <span class="modal-title">⚙️ オプション設定</span>
         <button class="modal-close" onclick="closeOptions()">閉じる</button>
       </div>
+
+      <!-- クラウド同期セクション -->
       <div class="form-group">
-        <label style="font-weight:bold; color:var(--text-main);">外観テーマ（背景色）</label>
+        <label style="font-weight:bold; color:var(--text-main);">☁️ クラウド同期（スマホ・PC共有）</label>
+        <div class="cloud-box">
+          <div id="authLoggedOutBox">
+            <div class="option-desc" style="margin-top:0; margin-bottom:10px;">
+              Googleアカウントでログインすると、スマホとPCで愛車・整備記録がリアルタイム同期されます。
+            </div>
+            <button type="button" class="google-login-btn" onclick="cloudLogin()">🔐 Googleでログイン</button>
+          </div>
+
+          <div id="authLoggedInBox" style="display:none;">
+            <div class="cloud-user-row">
+              <img id="cloudUserAvatar" class="cloud-avatar" alt="">
+              <div>
+                <div id="cloudUserName" style="font-weight:bold; font-size:0.9rem;"></div>
+                <div id="cloudUserEmail" style="font-size:0.75rem; color:var(--text-muted);"></div>
+              </div>
+            </div>
+            <div id="cloudSyncStatus" class="option-desc" style="margin-top:0; color:#2da44e; font-weight:bold;">
+              ✅ クラウド同期中
+            </div>
+            <div class="cloud-btn-row">
+              <button type="button" class="secondary-btn" onclick="cloudForcePush()">↑ この端末の内容を強制保存</button>
+              <button type="button" class="danger-outline-btn" style="width:auto; white-space:nowrap;" onclick="cloudLogout()">ログアウト</button>
+            </div>
+          </div>
+
+          <div id="cloudErrorMsg" class="cloud-error"></div>
+        </div>
+      </div>
+
+      <hr class="modal-divider">
+
+      <!-- テーマ切り替えセクション -->
+      <div class="form-group" style="margin-bottom:0;">
+        <label style="font-weight:bold; color:var(--text-main);">🎨 外観テーマ（背景色）</label>
         <div class="theme-options">
           <button type="button" class="theme-choice-btn" id="themeBtn-system" onclick="setTheme('system')">📱 端末設定</button>
           <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">☀️ 白 (ライト)</button>
@@ -689,7 +829,6 @@
         metaColor.setAttribute('content', effectiveTheme === 'light' ? '#f4f6f8' : '#121417');
       }
 
-      // ボタンの選択状態を更新
       ['system', 'light', 'dark'].forEach(mode => {
         const btn = document.getElementById(`themeBtn-${mode}`);
         if (btn) btn.classList.toggle('active', currentThemePref === mode);
@@ -711,6 +850,7 @@
       currentThemePref = mode;
       localStorage.setItem('motoTheme', mode);
       applyTheme();
+      triggerCloudSync();
     }
 
     systemDarkQuery.addEventListener('change', () => {
@@ -726,16 +866,22 @@
       document.getElementById('optionsModal').classList.remove('open');
     }
 
+    function cloudLogin() { window.motoSync?.login(); }
+    function cloudLogout() { window.motoSync?.logout(); }
+    function cloudForcePush() { window.motoSync?.forcePush(); }
+    function triggerCloudSync() { window.motoSync?.push(); }
+
     applyTheme();
 
     // ==========================================
-    // 既存アプリロジック
+    // アプリ本体ロジック
     // ==========================================
     document.getElementById('date').valueAsDate = new Date();
     const OIL_LIMIT = 1000;
     let currentFilter = 'all';
     const CURRENT_YEAR = new Date().getFullYear();
 
+    let baseBikeCatalog = {};
     let bikeCatalog = {};
     let customLearnedBikes = JSON.parse(localStorage.getItem('motoLearnedBikes')) || {};
     let matchedBikeKey = null;
@@ -768,6 +914,42 @@
     if (migrated) {
       localStorage.setItem('motoLogs', JSON.stringify(logs));
     }
+
+    // クラウド同期用の入出力ブリッジ
+    window.getLocalAppData = function() {
+      return {
+        garages,
+        logs,
+        customLearnedBikes,
+        theme: currentThemePref
+      };
+    };
+
+    window.applyCloudData = function(data) {
+      if (!data) return;
+      if (Array.isArray(data.garages) && data.garages.length > 0) {
+        garages = data.garages;
+        localStorage.setItem('motoGarages', JSON.stringify(garages));
+      }
+      if (Array.isArray(data.logs)) {
+        logs = data.logs;
+        localStorage.setItem('motoLogs', JSON.stringify(logs));
+      }
+      if (data.customLearnedBikes && typeof data.customLearnedBikes === 'object') {
+        customLearnedBikes = data.customLearnedBikes;
+        localStorage.setItem('motoLearnedBikes', JSON.stringify(customLearnedBikes));
+        bikeCatalog = { ...baseBikeCatalog, ...customLearnedBikes };
+      }
+      if (data.theme && ['system', 'light', 'dark'].includes(data.theme)) {
+        currentThemePref = data.theme;
+        localStorage.setItem('motoTheme', data.theme);
+        applyTheme();
+      }
+      if (activeView !== 'all' && !garages.some(b => b.id === activeView)) {
+        activeView = garages[0].id;
+      }
+      renderAll();
+    };
 
     const SPECIFIC_PSI_MAP = {
       "GSR400": { road: "F 2.25 / R 2.50 (225/250kPa)", dirt: "対象外（オンロード車）" },
@@ -840,16 +1022,16 @@
       try {
         const res = await fetch('./bikes.json?v=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
-          bikeCatalog = await res.json();
+          baseBikeCatalog = await res.json();
         }
       } catch (e) {
-        bikeCatalog = {
+        baseBikeCatalog = {
           "CRF250L": { maker: "HONDA", generations: [{ startYear: 2023, endYear: "current", models: ["8BK-MD47"] }] },
           "YZ125 (競技専用)": { maker: "YAMAHA", generations: [{ startYear: 2022, endYear: "current", models: ["B4U"] }] },
           "GSR400": { maker: "SUZUKI", generations: [{ startYear: 2006, endYear: 2008, models: ["BC-GK7DA"] }, { startYear: 2009, endYear: 2014, models: ["EBL-GK7EA"] }] }
         };
       }
-      bikeCatalog = { ...bikeCatalog, ...customLearnedBikes };
+      bikeCatalog = { ...baseBikeCatalog, ...customLearnedBikes };
       onMakerChange();
     }
 
@@ -1145,6 +1327,7 @@
       activeView = newId;
       renderAll();
       toggleGarageEdit(true);
+      triggerCloudSync();
     }
 
     function deleteCurrentBike() {
@@ -1162,6 +1345,7 @@
         localStorage.setItem('motoLogs', JSON.stringify(logs));
         activeView = garages[0].id;
         renderAll();
+        triggerCloudSync();
       }
     }
 
@@ -1364,6 +1548,7 @@
 
       document.getElementById('garageEditForm').style.display = 'none';
       renderAll();
+      triggerCloudSync();
     }
 
     function toggleFuelInput() {
@@ -1511,6 +1696,7 @@
       document.getElementById('fuelAmount').value = '0';
       document.getElementById('memo').value = '';
       renderAll();
+      triggerCloudSync();
     }
 
     function deleteLog(index) {
@@ -1518,6 +1704,7 @@
         logs.splice(index, 1);
         localStorage.setItem('motoLogs', JSON.stringify(logs));
         renderAll();
+        triggerCloudSync();
       }
     }
 
@@ -1533,6 +1720,176 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
     }
+  </script>
+
+  <!-- Firebase クラウド認証＆リアルタイム同期モジュール -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAfs1s7UgKY0qXQWSa_LsUl_ItP03evNx4",
+      authDomain: "moto-log-app.firebaseapp.com",
+      projectId: "moto-log-app",
+      storageBucket: "moto-log-app.firebasestorage.app",
+      messagingSenderId: "743036868168",
+      appId: "1:743036868168:web:e3c5e27b35679a1368ea7d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+
+    const pillEl = document.getElementById('headerSyncPill');
+    const loggedOutBox = document.getElementById('authLoggedOutBox');
+    const loggedInBox = document.getElementById('authLoggedInBox');
+    const avatarEl = document.getElementById('cloudUserAvatar');
+    const nameEl = document.getElementById('cloudUserName');
+    const emailEl = document.getElementById('cloudUserEmail');
+    const statusEl = document.getElementById('cloudSyncStatus');
+    const errorEl = document.getElementById('cloudErrorMsg');
+
+    function showCloudError(msg) {
+      errorEl.textContent = msg;
+      errorEl.style.display = 'block';
+    }
+
+    function clearCloudError() {
+      errorEl.textContent = '';
+      errorEl.style.display = 'none';
+    }
+
+    function setSyncStatus(text, isSynced = true) {
+      statusEl.textContent = text;
+      pillEl.textContent = isSynced ? '☁️ 同期中' : '☁️ 接続中...';
+      pillEl.classList.toggle('synced', isSynced);
+    }
+
+    async function pushToCloud() {
+      if (!currentUser) return;
+      clearCloudError();
+      try {
+        setSyncStatus('🔄 クラウドへ保存中...', false);
+        const localData = window.getLocalAppData();
+        const userDocRef = doc(db, 'users', currentUser.uid);
+        await setDoc(userDocRef, {
+          garages: localData.garages,
+          logs: localData.logs,
+          customLearnedBikes: localData.customLearnedBikes,
+          theme: localData.theme,
+          updatedAt: serverTimestamp()
+        });
+        setSyncStatus('✅ クラウド同期完了', true);
+      } catch (err) {
+        console.error('Firestore write error:', err);
+        if (err.code === 'permission-denied') {
+          showCloudError('保存権限エラー：Firebase Console の Firestore「ルール」が公開されているか確認してください。');
+        } else {
+          showCloudError('同期エラー: ' + (err.message || err.code));
+        }
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      clearCloudError();
+
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      if (user) {
+        loggedOutBox.style.display = 'none';
+        loggedInBox.style.display = 'block';
+        nameEl.textContent = user.displayName || 'Googleユーザー';
+        emailEl.textContent = user.email || '';
+        if (user.photoURL) {
+          avatarEl.src = user.photoURL;
+          avatarEl.style.display = 'block';
+        } else {
+          avatarEl.style.display = 'none';
+        }
+
+        setSyncStatus('🔄 クラウドに接続中...', false);
+        const userDocRef = doc(db, 'users', user.uid);
+
+        unsubscribeSnapshot = onSnapshot(
+          userDocRef,
+          (snap) => {
+            if (!snap.exists()) {
+              // 初回ログイン時：この端末の既存データをクラウドへアップロード
+              pushToCloud();
+            } else {
+              if (!snap.metadata.hasPendingWrites) {
+                window.applyCloudData(snap.data());
+              }
+              setSyncStatus('✅ クラウドとリアルタイム同期中', true);
+            }
+          },
+          (err) => {
+            console.error('Firestore snapshot error:', err);
+            if (err.code === 'permission-denied') {
+              showCloudError('読み込み権限エラー：Firestore の「ルール」タブにルールを貼り付けて「公開」してください。');
+            } else {
+              showCloudError('同期接続エラー: ' + (err.message || err.code));
+            }
+          }
+        );
+      } else {
+        loggedOutBox.style.display = 'block';
+        loggedInBox.style.display = 'none';
+        pillEl.textContent = '☁️ 未ログイン';
+        pillEl.classList.remove('synced');
+      }
+    });
+
+    window.motoSync = {
+      async login() {
+        clearCloudError();
+        try {
+          await signInWithPopup(auth, provider);
+        } catch (err) {
+          console.error('Auth error:', err);
+          if (err.code === 'auth/unauthorized-domain') {
+            showCloudError('承認済みドメインエラー：Firebase の Authentication → Settings → 承認済みドメイン に hirotohhh.github.io を追加してください。');
+          } else if (err.code === 'auth/popup-blocked') {
+            showCloudError('ポップアップがブロックされました。ブラウザの設定でポップアップを許可して再試行してください。');
+          } else if (err.code !== 'auth/popup-closed-by-user') {
+            showCloudError('ログインエラー: ' + (err.message || err.code));
+          }
+        }
+      },
+      async logout() {
+        clearCloudError();
+        if (confirm('ログアウトしますか？（クラウド上のデータは消えません）')) {
+          await signOut(auth);
+        }
+      },
+      push: pushToCloud,
+      async forcePush() {
+        if (confirm('現在この端末に表示されているデータでクラウドを上書きしますか？')) {
+          await pushToCloud();
+        }
+      }
+    };
   </script>
 </body>
 </html>
