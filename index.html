@@ -5,24 +5,161 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MOTO LOG | 複数台ガレージ＆活動・整備記録</title>
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#ff6b00">
+  <meta name="theme-color" id="metaThemeColor" content="#121417">
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1986/1986937.png">
   <style>
+    /* デフォルト（ダークテーマ） */
+    :root {
+      --bg-body: #121417;
+      --bg-card: #1c2128;
+      --bg-input: #0d1117;
+      --bg-subtle: #21262d;
+      --border-color: #30363d;
+      --border-subtle: #21262d;
+      --text-main: #e6edf3;
+      --text-sub: #c9d1d9;
+      --text-muted: #8b949e;
+      --accent: #ff6b00;
+      --accent-hover: #e05e00;
+      --link-color: #58a6ff;
+      --badge-bike-bg: #30363d;
+      --modal-overlay: rgba(0, 0, 0, 0.7);
+    }
+
+    /* ライトテーマ */
+    :root[data-theme="light"] {
+      --bg-body: #f4f6f8;
+      --bg-card: #ffffff;
+      --bg-input: #f8f9fa;
+      --bg-subtle: #eef1f4;
+      --border-color: #d0d7de;
+      --border-subtle: #e1e4e8;
+      --text-main: #1f2328;
+      --text-sub: #32383f;
+      --text-muted: #57606a;
+      --accent: #e85d00;
+      --accent-hover: #cc5200;
+      --link-color: #0969da;
+      --badge-bike-bg: #eef1f4;
+      --modal-overlay: rgba(0, 0, 0, 0.45);
+    }
+
     body {
       font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif;
-      background-color: #121417;
-      color: #e6edf3;
+      background-color: var(--bg-body);
+      color: var(--text-main);
       max-width: 720px;
       margin: 0 auto;
       padding: 20px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      gap: 10px;
     }
     h1 {
-      color: #ff6b00;
-      border-bottom: 2px solid #30363d;
-      padding-bottom: 10px;
-      font-size: 1.5rem;
-      margin-bottom: 14px;
+      color: var(--accent);
+      font-size: 1.4rem;
+      margin: 0;
     }
+    .option-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      cursor: pointer;
+      width: auto;
+      white-space: nowrap;
+    }
+    .option-btn:hover {
+      background: var(--bg-subtle);
+    }
+    /* オプションモーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--modal-overlay);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      box-sizing: border-box;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      width: auto;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      border-radius: 6px;
+    }
+    .modal-close:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+    .theme-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .theme-choice-btn {
+      background: var(--bg-input);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 10px 6px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+    }
+    .theme-choice-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .option-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
     .bike-tabs {
       display: flex;
       gap: 8px;
@@ -30,9 +167,9 @@
       margin-bottom: 14px;
     }
     .bike-tab {
-      background: #1c2128;
-      color: #8b949e;
-      border: 1px solid #30363d;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
       padding: 8px 14px;
       border-radius: 8px;
       font-size: 0.85rem;
@@ -41,24 +178,24 @@
       width: auto;
     }
     .bike-tab.active {
-      background: #ff6b00;
+      background: var(--accent);
       color: #fff;
-      border-color: #ff6b00;
+      border-color: var(--accent);
     }
     .bike-tab.add-bike-tab {
       background: transparent;
-      border: 1px dashed #58a6ff;
-      color: #58a6ff;
+      border: 1px dashed var(--link-color);
+      color: var(--link-color);
     }
     .bike-tab.add-bike-tab:hover {
       background: rgba(88, 166, 255, 0.1);
     }
     .garage-card {
-      background: #1c2128;
+      background: var(--bg-card);
       padding: 15px;
       border-radius: 8px;
       margin-bottom: 12px;
-      border: 1px solid #30363d;
+      border: 1px solid var(--border-color);
     }
     .garage-header {
       display: flex;
@@ -69,8 +206,8 @@
     }
     .garage-maker {
       display: inline-block;
-      background: #30363d;
-      color: #ff6b00;
+      background: var(--badge-bike-bg);
+      color: var(--accent);
       font-size: 0.75rem;
       font-weight: bold;
       padding: 2px 8px;
@@ -79,12 +216,12 @@
     }
     .garage-title {
       font-weight: bold;
-      color: #e6edf3;
+      color: var(--text-main);
       font-size: 1.15rem;
     }
     .garage-sub {
       font-size: 0.85rem;
-      color: #8b949e;
+      color: var(--text-muted);
       margin-top: 2px;
     }
     .garage-actions {
@@ -94,20 +231,20 @@
     }
     .edit-garage-btn {
       background: transparent;
-      border: 1px solid #30363d;
-      color: #8b949e;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
       padding: 4px 10px;
       font-size: 0.8rem;
       width: auto;
     }
     .edit-garage-btn:hover {
-      background: #30363d;
-      color: #fff;
+      background: var(--bg-subtle);
+      color: var(--text-main);
     }
     .del-bike-btn {
       background: transparent;
-      border: 1px solid #30363d;
-      color: #ff7b72;
+      border: 1px solid var(--border-color);
+      color: #e5534b;
       padding: 4px 8px;
       font-size: 0.8rem;
       width: auto;
@@ -121,23 +258,23 @@
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 8px;
       font-size: 0.85rem;
-      color: #c9d1d9;
+      color: var(--text-sub);
     }
     .spec-box {
-      background: #0d1117;
+      background: var(--bg-input);
       padding: 8px 10px;
       border-radius: 6px;
-      border: 1px solid #21262d;
+      border: 1px solid var(--border-subtle);
     }
     .garage-edit-form {
       display: none;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid #30363d;
+      border-top: 1px solid var(--border-color);
     }
     .mode-switch-link {
       font-size: 0.75rem;
-      color: #58a6ff;
+      color: var(--link-color);
       cursor: pointer;
       display: inline-block;
       margin-top: 4px;
@@ -147,7 +284,7 @@
     }
     .psi-note {
       font-size: 0.75rem;
-      color: #3fb950;
+      color: #2da44e;
       margin-bottom: 8px;
       display: none;
     }
@@ -157,9 +294,9 @@
       margin-top: 6px;
     }
     .search-assist-btn {
-      background: #21262d;
-      color: #58a6ff;
-      border: 1px solid #30363d;
+      background: var(--bg-subtle);
+      color: var(--link-color);
+      border: 1px solid var(--border-color);
       padding: 6px 8px;
       font-size: 0.75rem;
       border-radius: 6px;
@@ -167,7 +304,7 @@
       text-align: center;
     }
     .search-assist-btn:hover {
-      background: #30363d;
+      opacity: 0.85;
     }
     .all-bikes-grid {
       display: grid;
@@ -176,21 +313,22 @@
       margin-top: 10px;
     }
     .mini-bike-card {
-      background: #0d1117;
+      background: var(--bg-input);
       padding: 10px;
       border-radius: 6px;
-      border: 1px solid #30363d;
+      border: 1px solid var(--border-color);
       cursor: pointer;
     }
     .mini-bike-card:hover {
-      border-color: #ff6b00;
+      border-color: var(--accent);
     }
     .summary {
-      background: #1c2128;
+      background: var(--bg-card);
       padding: 15px;
       border-radius: 8px;
       margin-bottom: 12px;
-      border-left: 4px solid #ff6b00;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -198,11 +336,11 @@
       font-size: 0.95rem;
     }
     .maint-card {
-      background: #1c2128;
+      background: var(--bg-card);
       padding: 15px;
       border-radius: 8px;
       margin-bottom: 20px;
-      border: 1px solid #30363d;
+      border: 1px solid var(--border-color);
     }
     .maint-header {
       display: flex;
@@ -212,11 +350,11 @@
       font-size: 0.9rem;
     }
     .progress-bg {
-      background: #0d1117;
+      background: var(--bg-input);
       height: 12px;
       border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #30363d;
+      border: 1px solid var(--border-color);
     }
     .progress-bar {
       height: 100%;
@@ -228,18 +366,19 @@
       display: none;
       margin-top: 10px;
       padding: 8px 12px;
-      background: rgba(218, 54, 51, 0.2);
+      background: rgba(218, 54, 51, 0.15);
       border: 1px solid #da3633;
-      color: #ff7b72;
+      color: #e5534b;
       border-radius: 6px;
       font-size: 0.85rem;
       font-weight: bold;
     }
     .form-card {
-      background: #1c2128;
+      background: var(--bg-card);
       padding: 20px;
       border-radius: 8px;
       margin-bottom: 20px;
+      border: 1px solid var(--border-color);
     }
     .form-row {
       display: flex;
@@ -255,19 +394,19 @@
       display: block;
       font-size: 0.85rem;
       margin-bottom: 4px;
-      color: #8b949e;
+      color: var(--text-muted);
     }
     input, select, textarea {
       width: 100%;
       padding: 10px;
       border-radius: 6px;
-      border: 1px solid #30363d;
-      background: #0d1117;
-      color: #e6edf3;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-main);
       box-sizing: border-box;
     }
     button {
-      background-color: #ff6b00;
+      background-color: var(--accent);
       color: #fff;
       border: none;
       padding: 12px 20px;
@@ -278,7 +417,7 @@
       font-size: 1rem;
     }
     button:hover {
-      background-color: #e05e00;
+      background-color: var(--accent-hover);
     }
     .filter-bar {
       display: flex;
@@ -287,25 +426,25 @@
       margin-bottom: 16px;
     }
     .filter-btn {
-      background: #1c2128;
-      color: #8b949e;
-      border: 1px solid #30363d;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
       padding: 6px 12px;
       font-size: 0.8rem;
       border-radius: 20px;
       width: auto;
     }
     .filter-btn.active {
-      background: #ff6b00;
+      background: var(--accent);
       color: #fff;
-      border-color: #ff6b00;
+      border-color: var(--accent);
     }
     .log-item {
-      background: #1c2128;
+      background: var(--bg-card);
       padding: 15px;
       border-radius: 8px;
       margin-bottom: 12px;
-      border: 1px solid #30363d;
+      border: 1px solid var(--border-color);
       position: relative;
     }
     .badge {
@@ -315,8 +454,9 @@
       font-size: 0.75rem;
       font-weight: bold;
       margin-right: 6px;
+      color: #fff;
     }
-    .badge-bike { background: #30363d; color: #ff6b00; }
+    .badge-bike { background: var(--badge-bike-bg); color: var(--accent); }
     .badge-touring { background: #1f6feb; }
     .badge-enduro { background: #da3633; }
     .badge-fuel { background: #8957e5; }
@@ -327,11 +467,11 @@
       top: 12px;
       right: 12px;
       background: transparent;
-      color: #8b949e;
+      color: var(--text-muted);
       width: auto;
       padding: 4px 8px;
       font-size: 0.8rem;
-      border: 1px solid #30363d;
+      border: 1px solid var(--border-color);
     }
     .delete-btn:hover {
       background: #da3633;
@@ -341,7 +481,29 @@
 </head>
 <body>
 
-  <h1>🏍️ MOTO LOG（複数台ガレージ＆活動記録）</h1>
+  <div class="app-header">
+    <h1>🏍️ MOTO LOG</h1>
+    <button class="option-btn" onclick="openOptions()">⚙️ オプション</button>
+  </div>
+
+  <!-- オプション画面（モーダル） -->
+  <div class="modal-overlay" id="optionsModal" onclick="if(event.target === this) closeOptions()">
+    <div class="modal-content">
+      <div class="modal-header">
+        <span class="modal-title">⚙️ オプション設定</span>
+        <button class="modal-close" onclick="closeOptions()">閉じる</button>
+      </div>
+      <div class="form-group">
+        <label style="font-weight:bold; color:var(--text-main);">外観テーマ（背景色）</label>
+        <div class="theme-options">
+          <button type="button" class="theme-choice-btn" id="themeBtn-system" onclick="setTheme('system')">📱 端末設定</button>
+          <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">☀️ 白 (ライト)</button>
+          <button type="button" class="theme-choice-btn" id="themeBtn-dark" onclick="setTheme('dark')">🌙 黒 (ダーク)</button>
+        </div>
+        <div class="option-desc" id="themeStatusDesc"></div>
+      </div>
+    </div>
+  </div>
 
   <!-- 車両切り替えタブ（1台ごと閲覧 ＋ 全車両閲覧） -->
   <div class="bike-tabs" id="bikeTabs"></div>
@@ -425,7 +587,7 @@
 
   <!-- 全車両まとめビュー用ガレージ一覧カード -->
   <div class="garage-card" id="allBikesOverviewCard" style="display: none;">
-    <div style="font-weight: bold; color: #ff6b00; font-size: 1rem;">🌐 ガレージ登録車両一覧（クリックで個別ページへ移動）</div>
+    <div style="font-weight: bold; color: var(--accent); font-size: 1rem;">🌐 ガレージ登録車両一覧（クリックで個別ページへ移動）</div>
     <div class="all-bikes-grid" id="allBikesGrid"></div>
   </div>
 
@@ -510,6 +672,65 @@
   <div id="logList"></div>
 
   <script>
+    // ==========================================
+    // テーマ設定（白・黒・端末設定連動）＆オプション画面
+    // ==========================================
+    const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    let currentThemePref = localStorage.getItem('motoTheme') || 'system';
+
+    function applyTheme() {
+      const effectiveTheme = currentThemePref === 'system'
+        ? (systemDarkQuery.matches ? 'dark' : 'light')
+        : currentThemePref;
+
+      document.documentElement.setAttribute('data-theme', effectiveTheme);
+      const metaColor = document.getElementById('metaThemeColor');
+      if (metaColor) {
+        metaColor.setAttribute('content', effectiveTheme === 'light' ? '#f4f6f8' : '#121417');
+      }
+
+      // ボタンの選択状態を更新
+      ['system', 'light', 'dark'].forEach(mode => {
+        const btn = document.getElementById(`themeBtn-${mode}`);
+        if (btn) btn.classList.toggle('active', currentThemePref === mode);
+      });
+
+      const desc = document.getElementById('themeStatusDesc');
+      if (desc) {
+        if (currentThemePref === 'system') {
+          desc.textContent = `現在：端末の設定に連動中（${effectiveTheme === 'light' ? 'ライト' : 'ダーク'}表示）`;
+        } else if (currentThemePref === 'light') {
+          desc.textContent = '現在：常に白（ライト）テーマで表示します。';
+        } else {
+          desc.textContent = '現在：常に黒（ダーク）テーマで表示します。';
+        }
+      }
+    }
+
+    function setTheme(mode) {
+      currentThemePref = mode;
+      localStorage.setItem('motoTheme', mode);
+      applyTheme();
+    }
+
+    systemDarkQuery.addEventListener('change', () => {
+      if (currentThemePref === 'system') applyTheme();
+    });
+
+    function openOptions() {
+      applyTheme();
+      document.getElementById('optionsModal').classList.add('open');
+    }
+
+    function closeOptions() {
+      document.getElementById('optionsModal').classList.remove('open');
+    }
+
+    applyTheme();
+
+    // ==========================================
+    // 既存アプリロジック
+    // ==========================================
     document.getElementById('date').valueAsDate = new Date();
     const OIL_LIMIT = 1000;
     let currentFilter = 'all';
@@ -548,7 +769,6 @@
       localStorage.setItem('motoLogs', JSON.stringify(logs));
     }
 
-    // メーカー推奨空気圧の自動推定データベース（車種別・カテゴリー別標準値）
     const SPECIFIC_PSI_MAP = {
       "GSR400": { road: "F 2.25 / R 2.50 (225/250kPa)", dirt: "対象外（オンロード車）" },
       "GSR250": { road: "F 2.25 / R 2.50 (225/250kPa)", dirt: "対象外（オンロード車）" },
@@ -582,7 +802,6 @@
       if (bikeData && bikeData.psi) return bikeData.psi;
       if (SPECIFIC_PSI_MAP[bikeName]) return SPECIFIC_PSI_MAP[bikeName];
 
-      // 競技専用車・エンデューロ・モトクロッサー判定
       if (
         bikeName.includes('競技専用') ||
         bikeName.includes('EXC') ||
@@ -595,12 +814,10 @@
         return { road: "公道不可（競技専用）", dirt: "F 0.80 / R 0.80 (標準目安)" };
       }
 
-      // レースベース車判定
       if (bikeName.includes('レースベース')) {
         return { road: "サーキット温間 F 2.1 / R 1.9 (目安)", dirt: "対象外（サーキット専用）" };
       }
 
-      // 公道トレール・オフロード車判定
       if (
         /^(CRF|XR|XLR|CRM|SL230|KLX|KDX|DR-Z|ジェベル|RMX|セロー|WR250|トリッカー|DT2|シェルパ)/.test(bikeName) &&
         !bikeName.includes('モタード') && !bikeName.includes('Dトラッカー') && !bikeName.includes('WR250X') && !bikeName.includes('SM')
@@ -608,12 +825,10 @@
         return { road: "F 1.50 / R 1.50〜1.75 (標準目安)", dirt: "F 0.80 / R 0.70 (目安)" };
       }
 
-      // 大型オンロード（750cc以上目安）
       if (/(750|800|900|1000|1050|1100|1200|1300|ハヤブサ|KATANA)/.test(bikeName)) {
         return { road: "F 2.50 / R 2.90 (大型標準目安)", dirt: "対象外（オンロード車）" };
       }
 
-      // 中型オンロード（250〜650cc目安）
       if (bikeData) {
         return { road: "F 2.00〜2.25 / R 2.25〜2.50 (標準目安)", dirt: "対象外（オンロード車）" };
       }
@@ -804,7 +1019,6 @@
         const bikeData = bikeCatalog[matchedBikeKey];
         document.getElementById('inputMaker').value = bikeData.maker;
 
-        // メーカー推奨空気圧の自動入力
         if (autoFillPsi) {
           const recPsi = getRecommendedPsi(matchedBikeKey, bikeData);
           if (recPsi) {
@@ -844,7 +1058,6 @@
         inputModel.value = '';
         toggleModelLink.style.display = 'none';
       } else {
-        // 該当データがない場合は手入力モード（空気圧も空欄にして手入力可能に）
         if (autoFillPsi) {
           document.getElementById('inputRoadPsi').value = '';
           document.getElementById('inputDirtPsi').value = '';
@@ -998,9 +1211,9 @@
           card.className = 'mini-bike-card';
           card.onclick = () => switchBikeView(bike.id);
           card.innerHTML = `
-            <div style="font-size:0.75rem; color:#ff6b00; font-weight:bold;">${bike.maker}</div>
+            <div style="font-size:0.75rem; color:var(--accent); font-weight:bold;">${bike.maker}</div>
             <div style="font-weight:bold; font-size:1rem; margin:2px 0;">${bike.name}</div>
-            <div style="font-size:0.8rem; color:#8b949e;">${bike.year || ''} ${bike.modelCode ? '/ ' + bike.modelCode : ''}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">${bike.year || ''} ${bike.modelCode ? '/ ' + bike.modelCode : ''}</div>
             <div style="font-size:0.85rem; margin-top:6px;">累計: <strong>${distSum.toLocaleString()}</strong> km（${bikeLogs.length}件）</div>
           `;
           grid.appendChild(card);
@@ -1065,7 +1278,7 @@
         if (existsInSelect) {
           selectBike.value = currentName;
           document.getElementById('inputBikeName').value = currentName;
-          onBikeNameInput(false); // 編集時は既存の空気圧を保持
+          onBikeNameInput(false);
         } else {
           switchInputMode('bike', 'manual');
           document.getElementById('inputBikeName').value = currentName;
@@ -1097,7 +1310,6 @@
         }
       }
 
-      // すでに設定済みの空気圧があればそれを表示、未設定でマスタ一致なら推奨値を自動セット
       if (currentBike.roadPsi && currentBike.roadPsi !== '未設定') {
         document.getElementById('inputRoadPsi').value = currentBike.roadPsi;
         document.getElementById('inputDirtPsi').value = currentBike.dirtPsi === '未設定' ? '' : currentBike.dirtPsi;
@@ -1138,7 +1350,6 @@
 
       localStorage.setItem('motoGarages', JSON.stringify(garages));
 
-      // 未登録バイクの自動学習（空気圧も含めて記憶）
       if (!bikeCatalog[nameVal] && nameVal !== 'マイバイク') {
         const yrNum = parseInt(yearVal.replace(/[^0-9]/g, ''), 10) || CURRENT_YEAR;
         customLearnedBikes[nameVal] = {
@@ -1262,10 +1473,10 @@
           <div>
             ${bikeBadgeHtml}
             <span class="badge ${badgeClass}">${catName}</span>
-            <small style="color:#8b949e;">${subInfo}</small>
+            <small style="color:var(--text-muted);">${subInfo}</small>
           </div>
           <h3 style="margin: 8px 0 4px;">${log.title}</h3>
-          <p style="margin: 0; font-size: 0.9rem; color: #c9d1d9; white-space: pre-wrap;">${log.memo}</p>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--text-sub); white-space: pre-wrap;">${log.memo}</p>
         `;
         list.appendChild(div);
       });
@@ -1318,6 +1529,7 @@
 
     loadBikeCatalog();
     renderAll();
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
     }
