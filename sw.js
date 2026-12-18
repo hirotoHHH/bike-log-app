@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moto-log-v3';
+const CACHE_NAME = 'moto-log-v4';
 const ASSETS = [
   './',
   './index.html',

@@ -23,7 +23,7 @@
       --accent-hover: #e05e00;
       --link-color: #58a6ff;
       --badge-bike-bg: #30363d;
-      --modal-overlay: rgba(0, 0, 0, 0.7);
+      --modal-overlay: rgba(0, 0, 0, 0.75);
     }
 
     /* ライトテーマ */
@@ -41,7 +41,7 @@
       --accent-hover: #cc5200;
       --link-color: #0969da;
       --badge-bike-bg: #eef1f4;
-      --modal-overlay: rgba(0, 0, 0, 0.45);
+      --modal-overlay: rgba(0, 0, 0, 0.5);
     }
 
     body {
@@ -53,21 +53,77 @@
       padding: 20px;
       transition: background-color 0.2s, color 0.2s;
     }
+
+    /* ヘッダー＆オリジナルタイトルロゴ（絵文字不使用） */
     .app-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 2px solid var(--border-color);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 10px;
       flex-wrap: wrap;
+      position: relative;
     }
-    h1 {
-      color: var(--accent);
-      font-size: 1.4rem;
+    .app-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 110px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      user-select: none;
+    }
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-title {
       margin: 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
     }
+    .brand-title-moto {
+      color: var(--text-main);
+    }
+    .brand-title-log {
+      color: var(--accent);
+    }
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -105,7 +161,7 @@
       background: var(--bg-subtle);
     }
 
-    /* オプションモーダル */
+    /* オプションモーダル＆画像拡大モーダル */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -162,6 +218,14 @@
       border-top: 1px solid var(--border-color);
       margin: 18px 0;
     }
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      object-fit: contain;
+    }
+
     .cloud-box {
       background: var(--bg-input);
       border: 1px solid var(--border-color);
@@ -298,6 +362,78 @@
       margin-bottom: 12px;
       border: 1px solid var(--border-color);
     }
+    /* 愛車写真エリア */
+    .garage-photo-area {
+      margin-bottom: 12px;
+    }
+    .garage-photo-frame {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+    }
+    .garage-photo-img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .garage-photo-placeholder {
+      border: 1px dashed var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-input);
+      color: var(--text-muted);
+      padding: 18px 12px;
+      text-align: center;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .garage-photo-placeholder:hover {
+      border-color: var(--accent);
+      color: var(--text-main);
+    }
+    .mini-bike-thumb {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 5px;
+      margin-bottom: 8px;
+      display: block;
+      border: 1px solid var(--border-subtle);
+    }
+    .photo-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .photo-file-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px;
+      font-size: 0.82rem;
+    }
+    .photo-preview-wrap {
+      display: none;
+      margin-top: 8px;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-input);
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+    .photo-preview-thumb {
+      width: 72px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
     .garage-header {
       display: flex;
       justify-content: space-between;
@@ -548,6 +684,34 @@
       border: 1px solid var(--border-color);
       position: relative;
     }
+    .log-part-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 6px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--link-color);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: bold;
+      word-break: break-all;
+    }
+    .log-part-link:hover {
+      border-color: var(--link-color);
+    }
+    .log-photo-img {
+      margin-top: 10px;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      display: block;
+      cursor: zoom-in;
+    }
     .badge {
       display: inline-block;
       padding: 2px 8px;
@@ -559,7 +723,8 @@
     }
     .badge-bike { background: var(--badge-bike-bg); color: var(--accent); }
     .badge-touring { background: #1f6feb; }
-    .badge-enduro { background: #da3633; }
+    .badge-offroad { background: #da3633; }
+    .badge-custom { background: #0e8a9c; }
     .badge-fuel { background: #8957e5; }
     .badge-oil { background: #d29922; color: #0d1117; }
     .badge-maint { background: #238636; }
@@ -583,9 +748,25 @@
 <body>
 
   <div class="app-header">
-    <h1>🏍️ MOTO LOG</h1>
+    <div class="brand-logo">
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M4.5 17.5A8.5 8.5 0 1 1 19.5 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+          <path d="M5.5 15.5A7.5 7.5 0 0 1 17.5 8" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M12 14L17.5 8.5" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="14" r="2.2" fill="var(--text-main)"/>
+          <path d="M7 19.5H17" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text-wrap">
+        <h1 class="brand-title">
+          <span class="brand-title-moto">MOTO</span><span class="brand-title-log">LOG</span>
+        </h1>
+        <span class="brand-sub">Garage &amp; Maintenance</span>
+      </div>
+    </div>
     <div class="header-actions">
-      <button class="sync-pill" id="headerSyncPill" onclick="openOptions()">☁️ 未ログイン</button>
+      <button class="sync-pill" id="headerSyncPill" onclick="openOptions()">未ログイン</button>
       <button class="option-btn" onclick="openOptions()">⚙️ オプション</button>
     </div>
   </div>
@@ -594,19 +775,19 @@
   <div class="modal-overlay" id="optionsModal" onclick="if(event.target === this) closeOptions()">
     <div class="modal-content">
       <div class="modal-header">
-        <span class="modal-title">⚙️ オプション設定</span>
+        <span class="modal-title">オプション設定</span>
         <button class="modal-close" onclick="closeOptions()">閉じる</button>
       </div>
 
       <!-- クラウド同期セクション -->
       <div class="form-group">
-        <label style="font-weight:bold; color:var(--text-main);">☁️ クラウド同期（スマホ・PC共有）</label>
+        <label style="font-weight:bold; color:var(--text-main);">クラウド同期（スマホ・PC共有）</label>
         <div class="cloud-box">
           <div id="authLoggedOutBox">
             <div class="option-desc" style="margin-top:0; margin-bottom:10px;">
-              Googleアカウントでログインすると、スマホとPCで愛車・整備記録がリアルタイム同期されます。
+              Googleアカウントでログインすると、スマホとPCで愛車・写真・整備記録がリアルタイム同期されます。
             </div>
-            <button type="button" class="google-login-btn" onclick="cloudLogin()">🔐 Googleでログイン</button>
+            <button type="button" class="google-login-btn" onclick="cloudLogin()">Googleでログイン</button>
           </div>
 
           <div id="authLoggedInBox" style="display:none;">
@@ -618,7 +799,7 @@
               </div>
             </div>
             <div id="cloudSyncStatus" class="option-desc" style="margin-top:0; color:#2da44e; font-weight:bold;">
-              ✅ クラウド同期中
+              クラウド同期中
             </div>
             <div class="cloud-btn-row">
               <button type="button" class="secondary-btn" onclick="cloudForcePush()">↑ この端末の内容を強制保存</button>
@@ -634,39 +815,63 @@
 
       <!-- テーマ切り替えセクション -->
       <div class="form-group" style="margin-bottom:0;">
-        <label style="font-weight:bold; color:var(--text-main);">🎨 外観テーマ（背景色）</label>
+        <label style="font-weight:bold; color:var(--text-main);">外観テーマ（背景色）</label>
         <div class="theme-options">
-          <button type="button" class="theme-choice-btn" id="themeBtn-system" onclick="setTheme('system')">📱 端末設定</button>
-          <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">☀️ 白 (ライト)</button>
-          <button type="button" class="theme-choice-btn" id="themeBtn-dark" onclick="setTheme('dark')">🌙 黒 (ダーク)</button>
+          <button type="button" class="theme-choice-btn" id="themeBtn-system" onclick="setTheme('system')">端末設定</button>
+          <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">白 (ライト)</button>
+          <button type="button" class="theme-choice-btn" id="themeBtn-dark" onclick="setTheme('dark')">黒 (ダーク)</button>
         </div>
         <div class="option-desc" id="themeStatusDesc"></div>
       </div>
     </div>
   </div>
 
+  <!-- 画像拡大モーダル（ライトボックス） -->
+  <div class="modal-overlay" id="lightboxModal" onclick="closeLightbox()">
+    <img id="lightboxImg" class="lightbox-img" alt="拡大画像">
+  </div>
+
+  <!-- クイック車両写真アップロード用（非表示） -->
+  <input type="file" id="quickBikePhotoInput" accept="image/*" style="display:none;" onchange="handleQuickBikePhoto(event)">
+
   <!-- 車両切り替えタブ（1台ごと閲覧 ＋ 全車両閲覧） -->
   <div class="bike-tabs" id="bikeTabs"></div>
 
   <!-- 愛車ガレージプロフィール（個別車両表示用） -->
   <div class="garage-card" id="singleGarageCard">
+    <!-- 愛車写真表示エリア -->
+    <div class="garage-photo-area" id="garagePhotoArea"></div>
+
     <div class="garage-header">
       <div>
         <span class="garage-maker" id="dispMaker">MAKER</span>
-        <div class="garage-title" id="dispBikeName">🏍️ 車種未設定</div>
+        <div class="garage-title" id="dispBikeName">車種未設定</div>
         <div class="garage-sub" id="dispBikeMeta"></div>
       </div>
       <div class="garage-actions">
-        <button class="edit-garage-btn" onclick="toggleGarageEdit()">⚙️ 車両編集</button>
+        <button class="edit-garage-btn" onclick="toggleGarageEdit()">車両編集</button>
         <button class="del-bike-btn" id="delBikeBtn" onclick="deleteCurrentBike()" title="この車両を削除">削除</button>
       </div>
     </div>
     <div class="garage-specs">
-      <div class="spec-box">🛣️ オンロード空気圧: <strong id="dispRoadPsi">未設定</strong></div>
-      <div class="spec-box">🌲 林道/エンデューロ空気圧: <strong id="dispDirtPsi">未設定</strong></div>
+      <div class="spec-box">オンロード空気圧: <strong id="dispRoadPsi">未設定</strong></div>
+      <div class="spec-box">オフロード空気圧: <strong id="dispDirtPsi">未設定</strong></div>
     </div>
 
     <div class="garage-edit-form" id="garageEditForm">
+      <!-- 愛車写真の編集 -->
+      <div class="form-group">
+        <label>愛車の写真（任意）</label>
+        <div class="photo-upload-row">
+          <input type="file" id="inputGaragePhoto" class="photo-file-input" accept="image/*" onchange="onGaragePhotoSelected(event)">
+        </div>
+        <div class="photo-preview-wrap" id="garagePhotoPreviewWrap">
+          <img id="garagePhotoPreviewImg" class="photo-preview-thumb" alt="プレビュー">
+          <span style="font-size:0.8rem; color:var(--text-muted); flex:1;">保存すると反映されます</span>
+          <button type="button" class="danger-outline-btn" style="width:auto; padding:4px 10px;" onclick="markRemoveGaragePhoto()">写真を削除</button>
+        </div>
+      </div>
+
       <div class="form-row">
         <div class="form-group">
           <label>1. 社名（メーカー）</label>
@@ -687,10 +892,10 @@
           <label>2. 車種（アルファベット→かなカナ順）</label>
           <select id="selectBikeName" onchange="onBikeSelect()"></select>
           <input type="text" id="inputBikeName" oninput="onBikeNameInput()" placeholder="車種名を入力（例：GSR400）" style="display: none;">
-          <span class="mode-switch-link" id="toggleBikeMode" onclick="switchInputMode('bike')">✏️ 該当車種がない（手入力）</span>
+          <span class="mode-switch-link" id="toggleBikeMode" onclick="switchInputMode('bike')">該当車種がない（手入力）</span>
           <div class="search-assist-row">
-            <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb('spec')">🔍 年式・型式を検索</button>
-            <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb('psi')">🔍 指定空気圧を検索</button>
+            <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb('spec')">年式・型式を検索</button>
+            <button type="button" class="search-assist-btn" onclick="searchBikeSpecOnWeb('psi')">指定空気圧を検索</button>
           </div>
         </div>
       </div>
@@ -700,24 +905,24 @@
           <label>3. 年式（任意）</label>
           <select id="selectYear" onchange="onYearSelect()" style="display: none;"></select>
           <input type="text" id="inputYear" placeholder="年式を入力（例：2010年式）">
-          <span class="mode-switch-link" id="toggleYearMode" onclick="switchInputMode('year')" style="display: none;">✏️ 該当なし（手入力）</span>
+          <span class="mode-switch-link" id="toggleYearMode" onclick="switchInputMode('year')" style="display: none;">該当なし（手入力）</span>
         </div>
         <div class="form-group">
           <label>4. 型式・機種コード（任意）</label>
           <select id="selectModelCode" onchange="onModelCodeSelect()" style="display: none;"></select>
           <input type="text" id="inputModelCode" placeholder="型式を入力（例：EBL-GK7EA）">
-          <span class="mode-switch-link" id="toggleModelMode" onclick="switchInputMode('model')" style="display: none;">✏️ 該当なし（手入力）</span>
+          <span class="mode-switch-link" id="toggleModelMode" onclick="switchInputMode('model')" style="display: none;">該当なし（手入力）</span>
         </div>
       </div>
 
-      <div class="psi-note" id="psiAutoNote">✨ メーカー推奨空気圧を自動入力しました（自由に変更できます）</div>
+      <div class="psi-note" id="psiAutoNote">メーカー推奨空気圧を自動入力しました（自由に変更できます）</div>
       <div class="form-row">
         <div class="form-group">
           <label>オンロード空気圧目安（手入力可）</label>
           <input type="text" id="inputRoadPsi" placeholder="例：F 2.25 / R 2.50（kgf/cm²）">
         </div>
         <div class="form-group">
-          <label>林道・オフロード空気圧目安（手入力可）</label>
+          <label>オフロード空気圧目安（手入力可）</label>
           <input type="text" id="inputDirtPsi" placeholder="例：F 0.80 / R 0.70（kgf/cm²）">
         </div>
       </div>
@@ -727,7 +932,7 @@
 
   <!-- 全車両まとめビュー用ガレージ一覧カード -->
   <div class="garage-card" id="allBikesOverviewCard" style="display: none;">
-    <div style="font-weight: bold; color: var(--accent); font-size: 1rem;">🌐 ガレージ登録車両一覧（クリックで個別ページへ移動）</div>
+    <div style="font-weight: bold; color: var(--accent); font-size: 1rem;">ガレージ登録車両一覧（クリックで個別ページへ移動）</div>
     <div class="all-bikes-grid" id="allBikesGrid"></div>
   </div>
 
@@ -741,14 +946,14 @@
   <!-- オイル交換メンテナンスモニター（個別車両モード時のみ表示） -->
   <div class="maint-card" id="maintCard">
     <div class="maint-header">
-      <span>🛢️ オイル交換目安（エンデューロは負荷2倍換算）</span>
+      <span>オイル交換目安（前回交換からの走行距離）</span>
       <span><strong id="oilLoadDist">0</strong> / 1,000 km</span>
     </div>
     <div class="progress-bg">
       <div class="progress-bar" id="oilProgressBar"></div>
     </div>
     <div class="alert-banner" id="oilAlert">
-      ⚠️ 負荷換算距離が1,000kmを超えました！そろそろエンジンオイル交換をおすすめします。
+      前回のオイル交換から走行距離が1,000kmを超えました。エンジンオイル交換をおすすめします。
     </div>
   </div>
 
@@ -766,19 +971,20 @@
       </div>
       <div class="form-group">
         <label>カテゴリー</label>
-        <select id="category" onchange="toggleFuelInput()">
-          <option value="touring">ツーリング（負荷×1.0）</option>
-          <option value="enduro">エンデューロ・林道（負荷×2.0）</option>
-          <option value="fuel">⛽ 給油・燃費記録</option>
-          <option value="oil">🛢️ オイル交換（距離リセット）</option>
+        <select id="category" onchange="toggleCategoryInputs()">
+          <option value="touring">ツーリング</option>
+          <option value="offroad">オフロード</option>
+          <option value="custom">カスタム（パーツ交換・装着）</option>
+          <option value="fuel">給油・燃費記録</option>
+          <option value="oil">オイル交換（距離リセット）</option>
           <option value="maint">その他整備・メンテナンス</option>
         </select>
       </div>
     </div>
 
     <div class="form-group">
-      <label>タイトル（コース名・給油スタンド・整備内容）</label>
-      <input type="text" id="title" placeholder="例：〇〇林道アタック / ハイオク満タン給油">
+      <label id="titleLabel">タイトル（コース名・カスタム内容・整備内容など）</label>
+      <input type="text" id="title" placeholder="例：〇〇ツーリング / ハイオク満タン給油 / マフラー交換">
     </div>
 
     <div class="form-row">
@@ -790,11 +996,32 @@
         <label>給油量 (L)</label>
         <input type="number" id="fuelAmount" value="0" min="0" step="0.01" placeholder="例：6.5">
       </div>
+      <div class="form-group" id="costGroup" style="display: none;">
+        <label>費用 (円) ※任意</label>
+        <input type="number" id="costAmount" value="" min="0" step="1" placeholder="例：15000">
+      </div>
+    </div>
+
+    <!-- パーツURL（カスタム・整備時） -->
+    <div class="form-group" id="partUrlGroup" style="display: none;">
+      <label id="partUrlLabel">買ったパーツのURL ※任意</label>
+      <input type="url" id="partUrl" placeholder="https://...（Webike・Amazon・メーカー公式など）">
+    </div>
+
+    <!-- 写真添付（カスタム・ツーリング・オフロード等） -->
+    <div class="form-group">
+      <label id="logPhotoLabel">写真を追加 ※任意</label>
+      <input type="file" id="inputLogPhoto" class="photo-file-input" accept="image/*" onchange="onLogPhotoSelected(event)">
+      <div class="photo-preview-wrap" id="logPhotoPreviewWrap">
+        <img id="logPhotoPreviewImg" class="photo-preview-thumb" alt="プレビュー">
+        <span style="font-size:0.8rem; color:var(--text-muted); flex:1;">記録と一緒に保存されます</span>
+        <button type="button" class="danger-outline-btn" style="width:auto; padding:4px 10px;" onclick="clearPendingLogPhoto()">取り消し</button>
+      </div>
     </div>
 
     <div class="form-group">
-      <label>メモ（路面状況・セッティング・使用パーツなど）</label>
-      <textarea id="memo" rows="2" placeholder="例：マディ箇所あり、空気圧F0.8/R0.7で調整"></textarea>
+      <label id="memoLabel">メモ（路面状況・使用パーツ・セッティングなど）</label>
+      <textarea id="memo" rows="2" placeholder="例：空気圧F0.8/R0.7で調整、パーツ品番や取り付けの感想など"></textarea>
     </div>
     <button onclick="addLog()">記録を保存する</button>
   </div>
@@ -803,15 +1030,208 @@
   <div class="filter-bar">
     <button class="filter-btn active" onclick="setFilter('all', this)">すべて</button>
     <button class="filter-btn" onclick="setFilter('touring', this)">ツーリング</button>
-    <button class="filter-btn" onclick="setFilter('enduro', this)">エンデューロ</button>
-    <button class="filter-btn" onclick="setFilter('fuel', this)">⛽ 給油</button>
-    <button class="filter-btn" onclick="setFilter('oil', this)">🛢️ オイル</button>
+    <button class="filter-btn" onclick="setFilter('offroad', this)">オフロード</button>
+    <button class="filter-btn" onclick="setFilter('custom', this)">カスタム</button>
+    <button class="filter-btn" onclick="setFilter('fuel', this)">給油</button>
+    <button class="filter-btn" onclick="setFilter('oil', this)">オイル</button>
     <button class="filter-btn" onclick="setFilter('maint', this)">整備</button>
   </div>
 
   <div id="logList"></div>
 
   <script>
+    // ==========================================
+    // HTMLエスケープ＆URLサニタイズ
+    // ==========================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(raw) {
+      const trimmed = (raw || '').trim();
+      if (!trimmed) return '';
+      const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : 'https://' + trimmed;
+      try {
+        const u = new URL(candidate);
+        if (u.protocol === 'http:' || u.protocol === 'https:') {
+          return u.href;
+        }
+      } catch (e) {}
+      return '';
+    }
+
+    function getUrlHostLabel(href) {
+      try {
+        return new URL(href).hostname.replace(/^www\./, '');
+      } catch (e) {
+        return 'パーツページ';
+      }
+    }
+
+    // ==========================================
+    // 写真圧縮＆ローカル保存（IndexedDB）＋クラウド連携
+    // ==========================================
+    const photoMemCache = new Map();
+
+    const PhotoStore = (() => {
+      let dbPromise = null;
+
+      function openDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          const req = indexedDB.open('motoLogPhotosDB', 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('photos')) {
+              db.createObjectStore('photos', { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        return dbPromise;
+      }
+
+      async function saveLocal(id, dataUrl) {
+        photoMemCache.set(id, dataUrl);
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction('photos', 'readwrite');
+            tx.objectStore('photos').put({ id, dataUrl });
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {
+          console.warn('IndexedDB save failed:', e);
+        }
+      }
+
+      async function getLocal(id) {
+        if (!id) return null;
+        if (photoMemCache.has(id)) return photoMemCache.get(id);
+        try {
+          const db = await openDB();
+          const record = await new Promise((resolve, reject) => {
+            const tx = db.transaction('photos', 'readonly');
+            const req = tx.objectStore('photos').get(id);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          if (record && record.dataUrl) {
+            photoMemCache.set(id, record.dataUrl);
+            return record.dataUrl;
+          }
+        } catch (e) {
+          console.warn('IndexedDB get failed:', e);
+        }
+        return null;
+      }
+
+      async function get(id) {
+        const local = await getLocal(id);
+        if (local) return local;
+        if (window.motoSync?.fetchPhoto) {
+          const remote = await window.motoSync.fetchPhoto(id);
+          if (remote) {
+            await saveLocal(id, remote);
+            return remote;
+          }
+        }
+        return null;
+      }
+
+      async function remove(id) {
+        if (!id) return;
+        photoMemCache.delete(id);
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction('photos', 'readwrite');
+            tx.objectStore('photos').delete(id);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+        window.motoSync?.deletePhoto?.(id);
+      }
+
+      return { saveLocal, getLocal, get, remove };
+    })();
+
+    window.motoPhotoStore = PhotoStore;
+
+    function createPhotoId() {
+      return 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function compressImageFile(file, maxDim = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('ファイルの読み込みに失敗しました'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('画像の解析に失敗しました'));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('open');
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    function hydratePhotos() {
+      document.querySelectorAll('img[data-photo-id]').forEach(imgEl => {
+        const id = imgEl.getAttribute('data-photo-id');
+        if (!id) return;
+        const cached = photoMemCache.get(id);
+        if (cached) {
+          imgEl.src = cached;
+          imgEl.style.display = 'block';
+          return;
+        }
+        PhotoStore.get(id).then(dataUrl => {
+          if (dataUrl && imgEl.getAttribute('data-photo-id') === id) {
+            imgEl.src = dataUrl;
+            imgEl.style.display = 'block';
+          }
+        });
+      });
+    }
+
     // ==========================================
     // テーマ設定（白・黒・端末設定連動）＆オプション画面
     // ==========================================
@@ -886,6 +1306,10 @@
     let customLearnedBikes = JSON.parse(localStorage.getItem('motoLearnedBikes')) || {};
     let matchedBikeKey = null;
 
+    // 編集中の写真一時保持
+    let pendingGaragePhoto = { mode: 'keep', dataUrl: null };
+    let pendingLogPhotoDataUrl = null;
+
     let garages = JSON.parse(localStorage.getItem('motoGarages'));
     if (!garages || garages.length === 0) {
       const oldSingle = JSON.parse(localStorage.getItem('motoGarage'));
@@ -896,7 +1320,8 @@
         year: oldSingle?.year || '',
         modelCode: oldSingle?.modelCode || '',
         roadPsi: oldSingle?.roadPsi || '未設定',
-        dirtPsi: oldSingle?.dirtPsi || '未設定'
+        dirtPsi: oldSingle?.dirtPsi || '未設定',
+        photoId: ''
       }];
       localStorage.setItem('motoGarages', JSON.stringify(garages));
     }
@@ -976,7 +1401,7 @@
       "ハヤブサ (GSX1300R)": { road: "F 2.90 / R 2.90 (290/290kPa)", dirt: "対象外（メガスポーツ）" },
       "スーパーカブ50": { road: "F 1.75 / R 2.00 (175/200kPa)", dirt: "対象外" },
       "スーパーカブ110": { road: "F 1.75 / R 2.25 (175/225kPa)", dirt: "対象外" },
-      "CT125 ハンターカブ": { road: "F 1.75 / R 2.00 (175/200kPa)", dirt: "F 1.20 / R 1.20 (林道目安)" }
+      "CT125 ハンターカブ": { road: "F 1.75 / R 2.00 (175/200kPa)", dirt: "F 1.20 / R 1.20 (オフロード目安)" }
     };
 
     function getRecommendedPsi(bikeName, bikeData) {
@@ -1076,7 +1501,7 @@
           inp.style.display = 'block';
           inp.value = '';
           inp.focus();
-          link.textContent = '📋 リスト選択に戻る';
+          link.textContent = 'リスト選択に戻る';
           onBikeNameInput();
         } else {
           onMakerChange();
@@ -1092,12 +1517,12 @@
           inp.style.display = 'block';
           inp.value = '';
           inp.focus();
-          link.textContent = '📋 年式リストに戻る';
+          link.textContent = '年式リストに戻る';
           switchInputMode('model', 'manual');
         } else {
           sel.style.display = 'block';
           inp.style.display = 'none';
-          link.textContent = '✏️ 該当なし（手入力）';
+          link.textContent = '該当なし（手入力）';
         }
       } else if (target === 'model') {
         const sel = document.getElementById('selectModelCode');
@@ -1112,13 +1537,13 @@
           inp.focus();
           if (sel.options.length > 0) {
             link.style.display = 'inline-block';
-            link.textContent = '📋 型式リストに戻る';
+            link.textContent = '型式リストに戻る';
           }
         } else if (sel.options.length > 0) {
           sel.style.display = 'block';
           inp.style.display = 'none';
           inp.value = sel.value === '__custom__' ? '' : sel.value;
-          link.textContent = '✏️ 該当なし（手入力）';
+          link.textContent = '該当なし（手入力）';
         }
       }
     }
@@ -1151,7 +1576,7 @@
       inputBike.style.display = 'none';
       inputBike.value = '';
       toggleBikeLink.style.display = 'inline-block';
-      toggleBikeLink.textContent = '✏️ 該当車種がない（手入力）';
+      toggleBikeLink.textContent = '該当車種がない（手入力）';
 
       document.getElementById('selectYear').style.display = 'none';
       document.getElementById('selectYear').innerHTML = '';
@@ -1232,7 +1657,7 @@
         inputYear.style.display = 'none';
         inputYear.value = '';
         toggleYearLink.style.display = 'inline-block';
-        toggleYearLink.textContent = '✏️ 該当なし（手入力）';
+        toggleYearLink.textContent = '該当なし（手入力）';
 
         selectModel.style.display = 'none';
         selectModel.innerHTML = '';
@@ -1293,7 +1718,7 @@
         selectModel.style.display = 'block';
         inputModel.style.display = 'none';
         toggleModelLink.style.display = 'inline-block';
-        toggleModelLink.textContent = '✏️ 該当なし（手入力）';
+        toggleModelLink.textContent = '該当なし（手入力）';
       }
     }
 
@@ -1304,6 +1729,76 @@
       } else {
         document.getElementById('inputModelCode').value = val;
       }
+    }
+
+    // 車両写真：クイック追加（プレースホルダーから直接登録）
+    function triggerQuickBikePhoto() {
+      const input = document.getElementById('quickBikePhotoInput');
+      input.value = '';
+      input.click();
+    }
+
+    async function handleQuickBikePhoto(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const currentBike = garages.find(b => b.id === activeView);
+      if (!currentBike) return;
+
+      try {
+        const dataUrl = await compressImageFile(file, 960, 0.74);
+        if (currentBike.photoId) {
+          await PhotoStore.remove(currentBike.photoId);
+        }
+        const photoId = createPhotoId();
+        await PhotoStore.saveLocal(photoId, dataUrl);
+        currentBike.photoId = photoId;
+        localStorage.setItem('motoGarages', JSON.stringify(garages));
+        renderAll();
+        window.motoSync?.uploadPhoto?.(photoId, dataUrl);
+        triggerCloudSync();
+      } catch (e) {
+        alert('写真の読み込みに失敗しました。別の画像でお試しください。');
+      }
+    }
+
+    // 車両編集フォーム内の写真操作
+    async function onGaragePhotoSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 960, 0.74);
+        pendingGaragePhoto = { mode: 'set', dataUrl };
+        document.getElementById('garagePhotoPreviewImg').src = dataUrl;
+        document.getElementById('garagePhotoPreviewWrap').style.display = 'flex';
+      } catch (e) {
+        alert('写真の読み込みに失敗しました。');
+      }
+    }
+
+    function markRemoveGaragePhoto() {
+      pendingGaragePhoto = { mode: 'remove', dataUrl: null };
+      document.getElementById('inputGaragePhoto').value = '';
+      document.getElementById('garagePhotoPreviewWrap').style.display = 'none';
+    }
+
+    // ログ写真操作
+    async function onLogPhotoSelected(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 960, 0.72);
+        pendingLogPhotoDataUrl = dataUrl;
+        document.getElementById('logPhotoPreviewImg').src = dataUrl;
+        document.getElementById('logPhotoPreviewWrap').style.display = 'flex';
+      } catch (e) {
+        alert('写真の読み込みに失敗しました。');
+      }
+    }
+
+    function clearPendingLogPhoto() {
+      pendingLogPhotoDataUrl = null;
+      document.getElementById('inputLogPhoto').value = '';
+      document.getElementById('logPhotoPreviewWrap').style.display = 'none';
     }
 
     function switchBikeView(viewId) {
@@ -1321,7 +1816,8 @@
         year: '',
         modelCode: '',
         roadPsi: '未設定',
-        dirtPsi: '未設定'
+        dirtPsi: '未設定',
+        photoId: ''
       });
       localStorage.setItem('motoGarages', JSON.stringify(garages));
       activeView = newId;
@@ -1330,15 +1826,22 @@
       triggerCloudSync();
     }
 
-    function deleteCurrentBike() {
+    async function deleteCurrentBike() {
       if (garages.length <= 1) {
-        alert('最低1台は登録が必要です。車種名を変更したい場合は「⚙️ 車両編集」を使ってください。');
+        alert('最低1台は登録が必要です。車種名を変更したい場合は「車両編集」を使ってください。');
         return;
       }
       const targetBike = garages.find(b => b.id === activeView);
       if (!targetBike) return;
 
-      if (confirm(`「${targetBike.name}」をガレージから削除しますか？（この車両の記録も削除されます）`)) {
+      if (confirm(`「${targetBike.name}」をガレージから削除しますか？（この車両の記録・写真も削除されます）`)) {
+        if (targetBike.photoId) {
+          await PhotoStore.remove(targetBike.photoId);
+        }
+        const bikeLogs = logs.filter(l => l.bikeId === activeView);
+        for (const l of bikeLogs) {
+          if (l.photoId) await PhotoStore.remove(l.photoId);
+        }
         garages = garages.filter(b => b.id !== activeView);
         logs = logs.filter(l => l.bikeId !== activeView);
         localStorage.setItem('motoGarages', JSON.stringify(garages));
@@ -1356,14 +1859,14 @@
       garages.forEach(bike => {
         const btn = document.createElement('button');
         btn.className = 'bike-tab' + (activeView === bike.id ? ' active' : '');
-        btn.textContent = `🏍️ ${bike.name}`;
+        btn.textContent = bike.name;
         btn.onclick = () => switchBikeView(bike.id);
         tabsEl.appendChild(btn);
       });
 
       const allBtn = document.createElement('button');
       allBtn.className = 'bike-tab' + (activeView === 'all' ? ' active' : '');
-      allBtn.textContent = '🌐 全車両まとめ';
+      allBtn.textContent = '全車両まとめ';
       allBtn.onclick = () => switchBikeView('all');
       tabsEl.appendChild(allBtn);
 
@@ -1390,14 +1893,18 @@
         grid.innerHTML = '';
         garages.forEach(bike => {
           const bikeLogs = logs.filter(l => l.bikeId === bike.id);
-          const distSum = bikeLogs.reduce((acc, l) => l.category !== 'fuel' ? acc + (Number(l.distance) || 0) : acc, 0);
+          const distSum = bikeLogs.reduce((acc, l) => (l.category !== 'fuel' && l.category !== 'custom') ? acc + (Number(l.distance) || 0) : acc, 0);
           const card = document.createElement('div');
           card.className = 'mini-bike-card';
           card.onclick = () => switchBikeView(bike.id);
+          const thumbHtml = bike.photoId
+            ? `<img class="mini-bike-thumb" data-photo-id="${escapeHtml(bike.photoId)}" style="display:none;" alt="${escapeHtml(bike.name)}">`
+            : '';
           card.innerHTML = `
-            <div style="font-size:0.75rem; color:var(--accent); font-weight:bold;">${bike.maker}</div>
-            <div style="font-weight:bold; font-size:1rem; margin:2px 0;">${bike.name}</div>
-            <div style="font-size:0.8rem; color:var(--text-muted);">${bike.year || ''} ${bike.modelCode ? '/ ' + bike.modelCode : ''}</div>
+            ${thumbHtml}
+            <div style="font-size:0.75rem; color:var(--accent); font-weight:bold;">${escapeHtml(bike.maker)}</div>
+            <div style="font-weight:bold; font-size:1rem; margin:2px 0;">${escapeHtml(bike.name)}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(bike.year || '')} ${bike.modelCode ? '/ ' + escapeHtml(bike.modelCode) : ''}</div>
             <div style="font-size:0.85rem; margin-top:6px;">累計: <strong>${distSum.toLocaleString()}</strong> km（${bikeLogs.length}件）</div>
           `;
           grid.appendChild(card);
@@ -1419,6 +1926,22 @@
 
         const currentBike = garages.find(b => b.id === activeView) || garages[0];
         document.getElementById('delBikeBtn').style.display = garages.length > 1 ? 'inline-block' : 'none';
+
+        // 車両写真エリアの描画
+        const photoArea = document.getElementById('garagePhotoArea');
+        if (currentBike.photoId) {
+          photoArea.innerHTML = `
+            <div class="garage-photo-frame">
+              <img class="garage-photo-img" data-photo-id="${escapeHtml(currentBike.photoId)}" style="display:none;" alt="${escapeHtml(currentBike.name)}" onclick="openLightbox(this.src)">
+            </div>
+          `;
+        } else {
+          photoArea.innerHTML = `
+            <div class="garage-photo-placeholder" onclick="triggerQuickBikePhoto()">
+              ＋ 愛車の写真を追加（タップして選択）
+            </div>
+          `;
+        }
 
         const makerBadge = document.getElementById('dispMaker');
         const nameEl = document.getElementById('dispBikeName');
@@ -1452,6 +1975,23 @@
       }
 
       const currentBike = garages.find(b => b.id === activeView) || garages[0];
+
+      // 写真プレビューの初期化
+      pendingGaragePhoto = { mode: 'keep', dataUrl: null };
+      document.getElementById('inputGaragePhoto').value = '';
+      const previewWrap = document.getElementById('garagePhotoPreviewWrap');
+      const previewImg = document.getElementById('garagePhotoPreviewImg');
+      if (currentBike.photoId) {
+        PhotoStore.get(currentBike.photoId).then(dataUrl => {
+          if (dataUrl && pendingGaragePhoto.mode === 'keep') {
+            previewImg.src = dataUrl;
+            previewWrap.style.display = 'flex';
+          }
+        });
+      } else {
+        previewWrap.style.display = 'none';
+      }
+
       document.getElementById('inputMaker').value = currentBike.maker || 'HONDA';
       onMakerChange();
 
@@ -1514,7 +2054,7 @@
       form.style.display = 'block';
     }
 
-    function saveGarage() {
+    async function saveGarage() {
       const currentBike = garages.find(b => b.id === activeView);
       if (!currentBike) return;
 
@@ -1531,6 +2071,22 @@
       currentBike.modelCode = modelVal;
       currentBike.roadPsi = roadVal || '未設定';
       currentBike.dirtPsi = dirtVal || '未設定';
+
+      if (pendingGaragePhoto.mode === 'set' && pendingGaragePhoto.dataUrl) {
+        if (currentBike.photoId) {
+          await PhotoStore.remove(currentBike.photoId);
+        }
+        const photoId = createPhotoId();
+        await PhotoStore.saveLocal(photoId, pendingGaragePhoto.dataUrl);
+        currentBike.photoId = photoId;
+        window.motoSync?.uploadPhoto?.(photoId, pendingGaragePhoto.dataUrl);
+      } else if (pendingGaragePhoto.mode === 'remove') {
+        if (currentBike.photoId) {
+          await PhotoStore.remove(currentBike.photoId);
+        }
+        currentBike.photoId = '';
+      }
+      pendingGaragePhoto = { mode: 'keep', dataUrl: null };
 
       localStorage.setItem('motoGarages', JSON.stringify(garages));
 
@@ -1551,16 +2107,54 @@
       triggerCloudSync();
     }
 
-    function toggleFuelInput() {
+    function toggleCategoryInputs() {
       const cat = document.getElementById('category').value;
       const fuelGroup = document.getElementById('fuelGroup');
+      const costGroup = document.getElementById('costGroup');
+      const partUrlGroup = document.getElementById('partUrlGroup');
+      const partUrlLabel = document.getElementById('partUrlLabel');
+      const titleLabel = document.getElementById('titleLabel');
       const distLabel = document.getElementById('distanceLabel');
+      const logPhotoLabel = document.getElementById('logPhotoLabel');
+      const memoLabel = document.getElementById('memoLabel');
+      const titleInput = document.getElementById('title');
+
+      fuelGroup.style.display = cat === 'fuel' ? 'block' : 'none';
+      costGroup.style.display = (cat === 'custom' || cat === 'maint') ? 'block' : 'none';
+      partUrlGroup.style.display = (cat === 'custom' || cat === 'maint') ? 'block' : 'none';
+
       if (cat === 'fuel') {
-        fuelGroup.style.display = 'block';
+        titleLabel.textContent = 'タイトル（給油スタンドなど）';
         distLabel.textContent = 'トリップ距離 (km)';
-      } else {
-        fuelGroup.style.display = 'none';
+        logPhotoLabel.textContent = '写真を追加 ※任意';
+        memoLabel.textContent = 'メモ（油種・単価など）';
+        titleInput.placeholder = '例：ハイオク満タン給油';
+      } else if (cat === 'custom') {
+        titleLabel.textContent = 'カスタム内容・パーツ名';
+        distLabel.textContent = '装着時の走行距離 ODO (km) ※任意';
+        partUrlLabel.textContent = '買ったパーツのURL ※任意';
+        logPhotoLabel.textContent = 'カスタム・パーツの写真 ※任意';
+        memoLabel.textContent = 'カスタム詳細メモ（品番・取り付けのコツ・インプレなど）';
+        titleInput.placeholder = '例：スリップオンマフラー交換 / フェンダーレス化 / ハンドガード装着';
+      } else if (cat === 'offroad') {
+        titleLabel.textContent = 'タイトル（林道名・コース名など）';
+        distLabel.textContent = '走行距離 (km)';
+        logPhotoLabel.textContent = '走行写真を追加 ※任意';
+        memoLabel.textContent = 'メモ（路面状況・空気圧・セッティングなど）';
+        titleInput.placeholder = '例：〇〇林道 / オフロードコース走行';
+      } else if (cat === 'maint') {
+        titleLabel.textContent = '整備内容';
         distLabel.textContent = '走行距離 (km) ※整備のみは 0';
+        partUrlLabel.textContent = '使用パーツ・消耗品のURL ※任意';
+        logPhotoLabel.textContent = '整備の写真 ※任意';
+        memoLabel.textContent = 'メモ（交換部品・締め付けトルク・状態など）';
+        titleInput.placeholder = '例：チェーン清掃・張り調整 / ブレーキパッド交換';
+      } else {
+        titleLabel.textContent = 'タイトル（コース名・整備内容など）';
+        distLabel.textContent = '走行距離 (km) ※整備のみは 0';
+        logPhotoLabel.textContent = '写真を追加 ※任意';
+        memoLabel.textContent = 'メモ（ルート・セッティング・使用オイルなど）';
+        titleInput.placeholder = '例：〇〇ツーリング / エンジンオイル交換';
       }
     }
 
@@ -1585,29 +2179,27 @@
       document.getElementById('summaryScopeLabel').textContent = activeView === 'all' ? '全車両 累計走行' : 'この車両の累計走行';
 
       if (activeView !== 'all') {
-        let oilLoad = 0;
+        let oilDist = 0;
         const chronologicalLogs = [...targetLogs].reverse();
         chronologicalLogs.forEach(log => {
           const dist = Number(log.distance) || 0;
           if (log.category === 'oil') {
-            oilLoad = 0;
-          } else if (log.category === 'enduro') {
-            oilLoad += dist * 2;
-          } else if (log.category === 'touring') {
-            oilLoad += dist;
+            oilDist = 0;
+          } else if (log.category === 'touring' || log.category === 'offroad' || log.category === 'enduro') {
+            oilDist += dist;
           }
         });
 
-        document.getElementById('oilLoadDist').textContent = oilLoad.toLocaleString();
-        const percent = Math.min((oilLoad / OIL_LIMIT) * 100, 100);
+        document.getElementById('oilLoadDist').textContent = oilDist.toLocaleString();
+        const percent = Math.min((oilDist / OIL_LIMIT) * 100, 100);
         const bar = document.getElementById('oilProgressBar');
         bar.style.width = percent + '%';
 
         const alertBanner = document.getElementById('oilAlert');
-        if (oilLoad >= OIL_LIMIT) {
+        if (oilDist >= OIL_LIMIT) {
           bar.style.backgroundColor = '#da3633';
           alertBanner.style.display = 'block';
-        } else if (oilLoad >= OIL_LIMIT * 0.8) {
+        } else if (oilDist >= OIL_LIMIT * 0.8) {
           bar.style.backgroundColor = '#d29922';
           alertBanner.style.display = 'none';
         } else {
@@ -1619,8 +2211,9 @@
       targetLogs.forEach(log => {
         const dist = Number(log.distance) || 0;
         const fuel = Number(log.fuel) || 0;
+        const cost = Number(log.cost) || 0;
 
-        if (log.category !== 'fuel') {
+        if (log.category !== 'fuel' && log.category !== 'custom') {
           totalDist += dist;
         }
         if (log.category === 'fuel' && dist > 0 && fuel > 0) {
@@ -1628,26 +2221,51 @@
           totalFuelLiters += fuel;
         }
 
-        if (currentFilter !== 'all' && log.category !== currentFilter) {
-          return;
+        if (currentFilter !== 'all') {
+          const isOffroadMatch = currentFilter === 'offroad' && (log.category === 'offroad' || log.category === 'enduro');
+          if (!isOffroadMatch && log.category !== currentFilter) {
+            return;
+          }
         }
 
         let badgeClass = 'badge-maint';
         let catName = '整備';
         if (log.category === 'touring') { badgeClass = 'badge-touring'; catName = 'ツーリング'; }
-        else if (log.category === 'enduro') { badgeClass = 'badge-enduro'; catName = 'エンデューロ'; }
-        else if (log.category === 'fuel') { badgeClass = 'badge-fuel'; catName = '⛽ 給油'; }
-        else if (log.category === 'oil') { badgeClass = 'badge-oil'; catName = '🛢️ オイル交換'; }
+        else if (log.category === 'offroad' || log.category === 'enduro') { badgeClass = 'badge-offroad'; catName = 'オフロード'; }
+        else if (log.category === 'custom') { badgeClass = 'badge-custom'; catName = 'カスタム'; }
+        else if (log.category === 'fuel') { badgeClass = 'badge-fuel'; catName = '給油'; }
+        else if (log.category === 'oil') { badgeClass = 'badge-oil'; catName = 'オイル交換'; }
 
         let subInfo = `${log.date} / ${dist} km`;
         if (log.category === 'fuel' && fuel > 0) {
           const kmPerL = dist > 0 ? (dist / fuel).toFixed(1) : '--';
           subInfo = `${log.date} / トリップ ${dist} km / 給油 ${fuel} L（燃費: ${kmPerL} km/L）`;
+        } else if (log.category === 'custom') {
+          const parts = [log.date];
+          if (dist > 0) parts.push(`ODO ${dist.toLocaleString()} km`);
+          if (cost > 0) parts.push(`¥${cost.toLocaleString()}`);
+          subInfo = parts.join(' / ');
+        } else if (log.category === 'maint') {
+          const parts = [log.date];
+          if (dist > 0) parts.push(`${dist.toLocaleString()} km`);
+          if (cost > 0) parts.push(`¥${cost.toLocaleString()}`);
+          subInfo = parts.join(' / ');
+        } else if (log.category === 'oil' && dist === 0) {
+          subInfo = `${log.date}`;
         }
 
         const ownerBike = garages.find(b => b.id === log.bikeId);
         const bikeBadgeHtml = activeView === 'all' && ownerBike
-          ? `<span class="badge badge-bike">🏍️ ${ownerBike.name}</span>`
+          ? `<span class="badge badge-bike">${escapeHtml(ownerBike.name)}</span>`
+          : '';
+
+        const safeUrl = sanitizeUrl(log.partUrl);
+        const partLinkHtml = safeUrl
+          ? `<div><a class="log-part-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">パーツURLを開く（${escapeHtml(getUrlHostLabel(safeUrl))}） ↗</a></div>`
+          : '';
+
+        const photoHtml = log.photoId
+          ? `<img class="log-photo-img" data-photo-id="${escapeHtml(log.photoId)}" style="display:none;" alt="${escapeHtml(log.title)}" onclick="openLightbox(this.src)">`
           : '';
 
         const originalIndex = logs.indexOf(log);
@@ -1658,10 +2276,12 @@
           <div>
             ${bikeBadgeHtml}
             <span class="badge ${badgeClass}">${catName}</span>
-            <small style="color:var(--text-muted);">${subInfo}</small>
+            <small style="color:var(--text-muted);">${escapeHtml(subInfo)}</small>
           </div>
-          <h3 style="margin: 8px 0 4px;">${log.title}</h3>
-          <p style="margin: 0; font-size: 0.9rem; color: var(--text-sub); white-space: pre-wrap;">${log.memo}</p>
+          <h3 style="margin: 8px 0 4px;">${escapeHtml(log.title)}</h3>
+          ${log.memo ? `<p style="margin: 0; font-size: 0.9rem; color: var(--text-sub); white-space: pre-wrap;">${escapeHtml(log.memo)}</p>` : ''}
+          ${partLinkHtml}
+          ${photoHtml}
         `;
         list.appendChild(div);
       });
@@ -1669,14 +2289,19 @@
       document.getElementById('totalDistance').textContent = totalDist.toLocaleString();
       document.getElementById('avgFuel').textContent = totalFuelLiters > 0 ? (totalFuelDist / totalFuelLiters).toFixed(1) : '--';
       document.getElementById('totalCount').textContent = targetLogs.length;
+
+      hydratePhotos();
     }
 
-    function addLog() {
+    async function addLog() {
       const date = document.getElementById('date').value;
       const category = document.getElementById('category').value;
       const title = document.getElementById('title').value.trim();
       const distance = document.getElementById('distance').value || 0;
       const fuel = category === 'fuel' ? (document.getElementById('fuelAmount').value || 0) : 0;
+      const cost = (category === 'custom' || category === 'maint') ? (Number(document.getElementById('costAmount').value) || 0) : 0;
+      const rawUrl = (category === 'custom' || category === 'maint') ? document.getElementById('partUrl').value.trim() : '';
+      const partUrl = sanitizeUrl(rawUrl);
       const memo = document.getElementById('memo').value.trim();
 
       const targetBikeId = activeView === 'all'
@@ -1688,19 +2313,33 @@
         return;
       }
 
-      logs.unshift({ bikeId: targetBikeId, date, category, title, distance, fuel, memo });
+      let photoId = '';
+      if (pendingLogPhotoDataUrl) {
+        photoId = createPhotoId();
+        await PhotoStore.saveLocal(photoId, pendingLogPhotoDataUrl);
+        window.motoSync?.uploadPhoto?.(photoId, pendingLogPhotoDataUrl);
+      }
+
+      logs.unshift({ bikeId: targetBikeId, date, category, title, distance, fuel, cost, partUrl, photoId, memo });
       localStorage.setItem('motoLogs', JSON.stringify(logs));
 
       document.getElementById('title').value = '';
       document.getElementById('distance').value = '0';
       document.getElementById('fuelAmount').value = '0';
+      document.getElementById('costAmount').value = '';
+      document.getElementById('partUrl').value = '';
       document.getElementById('memo').value = '';
+      clearPendingLogPhoto();
       renderAll();
       triggerCloudSync();
     }
 
-    function deleteLog(index) {
+    async function deleteLog(index) {
       if (confirm('この記録を削除しますか？')) {
+        const target = logs[index];
+        if (target?.photoId) {
+          await PhotoStore.remove(target.photoId);
+        }
         logs.splice(index, 1);
         localStorage.setItem('motoLogs', JSON.stringify(logs));
         renderAll();
@@ -1712,6 +2351,7 @@
       renderBikeTabs();
       renderGarage();
       renderLogs();
+      hydratePhotos();
     }
 
     loadBikeCatalog();
@@ -1735,7 +2375,9 @@
     import {
       getFirestore,
       doc,
+      getDoc,
       setDoc,
+      deleteDoc,
       onSnapshot,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -1756,6 +2398,7 @@
 
     let currentUser = null;
     let unsubscribeSnapshot = null;
+    const uploadedPhotoIds = new Set();
 
     const pillEl = document.getElementById('headerSyncPill');
     const loggedOutBox = document.getElementById('authLoggedOutBox');
@@ -1778,16 +2421,43 @@
 
     function setSyncStatus(text, isSynced = true) {
       statusEl.textContent = text;
-      pillEl.textContent = isSynced ? '☁️ 同期中' : '☁️ 接続中...';
+      pillEl.textContent = isSynced ? '同期中' : '接続中...';
       pillEl.classList.toggle('synced', isSynced);
     }
 
-    async function pushToCloud() {
+    async function uploadSinglePhoto(photoId, dataUrl) {
+      if (!currentUser || !photoId || !dataUrl) return;
+      try {
+        const photoRef = doc(db, 'users', currentUser.uid, 'photos', photoId);
+        await setDoc(photoRef, { dataUrl, updatedAt: serverTimestamp() });
+        uploadedPhotoIds.add(photoId);
+      } catch (err) {
+        console.error('Photo upload error:', err);
+      }
+    }
+
+    async function syncReferencedLocalPhotos(localData, forceAll = false) {
+      if (!currentUser || !window.motoPhotoStore) return;
+      const ids = new Set();
+      (localData.garages || []).forEach(b => { if (b.photoId) ids.add(b.photoId); });
+      (localData.logs || []).forEach(l => { if (l.photoId) ids.add(l.photoId); });
+
+      for (const id of ids) {
+        if (!forceAll && uploadedPhotoIds.has(id)) continue;
+        const dataUrl = await window.motoPhotoStore.getLocal(id);
+        if (dataUrl) {
+          await uploadSinglePhoto(id, dataUrl);
+        }
+      }
+    }
+
+    async function pushToCloud(forcePhotos = false) {
       if (!currentUser) return;
       clearCloudError();
       try {
-        setSyncStatus('🔄 クラウドへ保存中...', false);
+        setSyncStatus('クラウドへ保存中...', false);
         const localData = window.getLocalAppData();
+        await syncReferencedLocalPhotos(localData, forcePhotos);
         const userDocRef = doc(db, 'users', currentUser.uid);
         await setDoc(userDocRef, {
           garages: localData.garages,
@@ -1796,7 +2466,7 @@
           theme: localData.theme,
           updatedAt: serverTimestamp()
         });
-        setSyncStatus('✅ クラウド同期完了', true);
+        setSyncStatus('クラウド同期完了', true);
       } catch (err) {
         console.error('Firestore write error:', err);
         if (err.code === 'permission-denied') {
@@ -1809,6 +2479,7 @@
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
+      uploadedPhotoIds.clear();
       clearCloudError();
 
       if (unsubscribeSnapshot) {
@@ -1828,20 +2499,19 @@
           avatarEl.style.display = 'none';
         }
 
-        setSyncStatus('🔄 クラウドに接続中...', false);
+        setSyncStatus('クラウドに接続中...', false);
         const userDocRef = doc(db, 'users', user.uid);
 
         unsubscribeSnapshot = onSnapshot(
           userDocRef,
           (snap) => {
             if (!snap.exists()) {
-              // 初回ログイン時：この端末の既存データをクラウドへアップロード
-              pushToCloud();
+              pushToCloud(true);
             } else {
               if (!snap.metadata.hasPendingWrites) {
                 window.applyCloudData(snap.data());
               }
-              setSyncStatus('✅ クラウドとリアルタイム同期中', true);
+              setSyncStatus('クラウドとリアルタイム同期中', true);
             }
           },
           (err) => {
@@ -1856,7 +2526,7 @@
       } else {
         loggedOutBox.style.display = 'block';
         loggedInBox.style.display = 'none';
-        pillEl.textContent = '☁️ 未ログイン';
+        pillEl.textContent = '未ログイン';
         pillEl.classList.remove('synced');
       }
     });
@@ -1883,10 +2553,33 @@
           await signOut(auth);
         }
       },
-      push: pushToCloud,
+      push: () => pushToCloud(false),
       async forcePush() {
-        if (confirm('現在この端末に表示されているデータでクラウドを上書きしますか？')) {
-          await pushToCloud();
+        if (confirm('現在この端末に表示されているデータ・写真でクラウドを上書きしますか？')) {
+          await pushToCloud(true);
+        }
+      },
+      uploadPhoto: uploadSinglePhoto,
+      async fetchPhoto(photoId) {
+        if (!currentUser || !photoId) return null;
+        try {
+          const snap = await getDoc(doc(db, 'users', currentUser.uid, 'photos', photoId));
+          if (snap.exists()) {
+            uploadedPhotoIds.add(photoId);
+            return snap.data().dataUrl || null;
+          }
+        } catch (err) {
+          console.error('Photo fetch error:', err);
+        }
+        return null;
+      },
+      async deletePhoto(photoId) {
+        if (!currentUser || !photoId) return;
+        uploadedPhotoIds.delete(photoId);
+        try {
+          await deleteDoc(doc(db, 'users', currentUser.uid, 'photos', photoId));
+        } catch (err) {
+          console.error('Photo delete error:', err);
         }
       }
     };
